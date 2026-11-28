@@ -47,7 +47,7 @@ const SITE_CONFIG = {
   // ======================== D. 设备导出教程链接 ========================
   tutorialUrls: {
     android: 'https://scnxd815i94m.feishu.cn/wiki/A1tWw73zBiktGskxMp0csesun02', // 安卓
-    ios: 'https://scnxd815i94m.feishu.cn/wiki/BtYLwNKjhiKExZkoaX8c0VOInjM',     // 苹果
+    ios: 'https://scnxd815i94m.feishu.cn/wiki/HSNPwKAVSijRJJkm2ijciPPmnhg',     // 苹果
     harmony: 'https://scnxd815i94m.feishu.cn/wiki/AfctwWagMi4xdmkbqVRcm7t5nwe' // 鸿蒙
   },
 
