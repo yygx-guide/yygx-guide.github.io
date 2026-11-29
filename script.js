@@ -68,7 +68,7 @@
   putText('heroUpdateNote', typeof cfg.homepageUpdate === 'string' ? cfg.homepageUpdate : '当前软件名称为「烟雨助手」 · 请下载最新版本 APP 使用');
   // 最新通知列表：前两条展示，其余自动纳入历史；全部来自 config.js 的 bulletin.items。
   const bulletinCfg = editableTexts.bulletin || {};
-  const bulletinEntries = Array.isArray(bulletinCfg.items) ? bulletinCfg.items.filter(item => item && typeof item.body === 'string' && item.body.trim()) : [];
+  const bulletinEntries = Array.isArray(bulletinCfg.items) ? bulletinCfg.items.filter(item => item && ((typeof item.title === 'string' && item.title.trim()) || (typeof item.body === 'string' && item.body.trim()))) : [];
   const latestNoticeList = byId('latestNoticeList');
   const historyNoticeList = byId('historyNoticeList');
   const historyBulletin = byId('historyBulletin');
@@ -88,8 +88,9 @@
     const time = document.createElement('time');
     const date = typeof entry.date === 'string' ? entry.date : '';
     time.textContent = date;
-    if (/^\d{4}[.\/-]\d{2}[.\/-]\d{2}$/.test(date)) time.dateTime = date.replace(/[.\/]/g, '-');
+    if (/^\\d{4}[.\\/-]\\d{2}[.\\/-]\\d{2}$/.test(date)) time.dateTime = date.replace(/[.\\/]/g, '-');
     meta.appendChild(time);
+
     const main = document.createElement('div');
     main.className = 'notice-item-main';
     const head = document.createElement('div');
@@ -98,23 +99,32 @@
     title.className = 'notice-item-title';
     title.textContent = typeof entry.title === 'string' ? entry.title : '通知';
     head.appendChild(title);
-    const button = textButton('展开', 'notice-item-toggle');
-    button.hidden = true;
-    const paragraph = document.createElement('p');
-    paragraph.className = 'notice-item-text';
-    paragraph.id = `notice-item-text-${position}`;
-    paragraph.textContent = entry.body;
-    button.setAttribute('aria-controls', paragraph.id);
-    button.setAttribute('aria-expanded', 'false');
-    button.addEventListener('click', () => {
-      const expanded = article.classList.toggle('is-expanded');
-      button.textContent = expanded ? '收起' : '展开';
-      button.setAttribute('aria-expanded', String(expanded));
-      refreshLang();
-    });
-    head.appendChild(button);
-    main.append(head, paragraph);
-    article.append(meta, main);
+
+    const body = typeof entry.body === 'string' ? entry.body : '';
+    if (body.trim()) {
+      const button = textButton('展开', 'notice-item-toggle');
+      button.hidden = true;
+      const paragraph = document.createElement('p');
+      paragraph.className = 'notice-item-text';
+      paragraph.id = `notice-item-text-${position}`;
+      paragraph.textContent = body;
+      button.setAttribute('aria-controls', paragraph.id);
+      button.setAttribute('aria-expanded', 'false');
+      button.addEventListener('click', () => {
+        const expanded = article.classList.toggle('is-expanded');
+        button.textContent = expanded ? '收起' : '展开';
+        button.setAttribute('aria-expanded', String(expanded));
+        refreshLang();
+      });
+      head.appendChild(button);
+      main.append(head, paragraph);
+    } else {
+      main.appendChild(head);
+    }
+
+    if (date) article.appendChild(meta);
+    else article.classList.add('notice-item-no-date');
+    article.appendChild(main);
     return article;
   };
   if (latestNoticeList && historyNoticeList && historyBulletin) {
@@ -230,9 +240,12 @@
   const releaseNoticeConfig = editableTexts.announcement || {};
   const releaseDate = byId('dailyAnnouncementDate');
   if (releaseDate && typeof releaseNoticeConfig.date === 'string') {
-    releaseDate.textContent = releaseNoticeConfig.date;
-    if (/^\d{4}[.-]\d{2}[.-]\d{2}$/.test(releaseNoticeConfig.date)) {
-      releaseDate.dateTime = releaseNoticeConfig.date.replace(/\./g, '-');
+    const announcementDate = releaseNoticeConfig.date.trim();
+    releaseDate.textContent = announcementDate;
+    const announcementMeta = releaseDate.closest('.daily-announcement-meta');
+    if (announcementMeta) announcementMeta.hidden = !announcementDate;
+    if (/^\\d{4}[.-]\\d{2}[.-]\\d{2}$/.test(announcementDate)) {
+      releaseDate.dateTime = announcementDate.replace(/\\./g, '-');
     }
   }
   putText('dailyAnnouncementTitle',
