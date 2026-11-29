@@ -414,3 +414,6 @@ html[data-theme="care"] .notice-board-latest,html[data-theme="care"] .notice-his
   .notice-board.is-release-highlight{animation:none!important}
   .daily-announcement-more{transition:none}
 }
+
+/* 单行完整公告无独立日期栏时，标题占满通知行。 */
+.notice-item.notice-item-no-date{grid-template-columns:minmax(0,1fr)}
