@@ -378,16 +378,6 @@ html[data-theme="care"] .notice-board-latest,html[data-theme="care"] .notice-his
 .daily-announcement-modal .announcement-feature{margin:0;padding:0;font-size:15px;line-height:1.95;color:var(--muted)}
 .daily-announcement-modal .announcement-feature+.announcement-feature{margin-top:13px}
 .daily-announcement-modal .announcement-feature strong{color:var(--pine-deep);font-weight:800;letter-spacing:.015em}
-.daily-announcement-more-row{display:flex;justify-content:center;margin-top:8px}
-.daily-announcement-more{
-  appearance:none;display:inline-flex;align-items:center;justify-content:center;
-  min-width:32px;min-height:28px;margin:0;padding:5px 10px;border:0;border-radius:0;
-  background:transparent;box-shadow:none;color:var(--muted-light);font-family:inherit;
-  font-size:13px;font-weight:700;letter-spacing:4px;line-height:1;cursor:pointer;
-  transition:color .18s ease;
-}
-.daily-announcement-more:hover{color:var(--red)}
-.daily-announcement-more:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
 .daily-announcement-modal .modal-actions{display:block;margin-top:13px}
 .daily-announcement-modal .modal-actions .main-button{
   width:100%;min-height:49px;padding:11px 18px;font-size:15px;letter-spacing:.09em;border-radius:5px
@@ -398,7 +388,6 @@ html[data-theme="care"] .notice-board-latest,html[data-theme="care"] .notice-his
   .daily-announcement-modal h2{font-size:24px;margin-bottom:19px}
   .daily-announcement-modal .daily-announcement-copy{padding-left:14px}
   .daily-announcement-modal .announcement-feature{font-size:14px}
-  .daily-announcement-more-row{margin-top:7px}
   .daily-announcement-modal .modal-actions{margin-top:11px}
 }
 
