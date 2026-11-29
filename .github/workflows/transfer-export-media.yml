@@ -1,0 +1,48 @@
+name: Prepare export guide and media
+on:
+  push:
+    branches: [codex-export-media-transfer]
+    paths: ['.github/workflows/transfer-export-media.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Import and validate the guide and ten media files
+        shell: bash
+        run: |
+          gh auth setup-git
+          git clone --single-branch --branch main --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" checkout
+          cd checkout
+          python3 - <<'PY'
+          import hashlib
+          import json
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+
+          manifest = json.loads('''{"url":"https://scaled-kennel-29.beacon.host","files":[{"path":"export.html","size":175989,"hash":"sha256:43379c3e0b71cee900ebff1dcc7518a5e71b56ab9d2cb20e9cc007ebd0d9edc4"},{"path":"assets/export-tutorials/android-hd.mp4","size":3272032,"hash":"sha256:a987f27b334a5d78152c38e45f0bcf4acf8fac200ad3d5db29fa056a5795cbc1"},{"path":"assets/export-tutorials/android-smooth.mp4","size":1583993,"hash":"sha256:55219aa9e7f6fd79f201d83292f055836c90eab5efcf735666209b617aa0d030"},{"path":"assets/export-tutorials/file-hd.mp4","size":6202531,"hash":"sha256:5e5aab1921df860a49966fd6fe627801fcbd334258bd684c3632691e0dc2e3a3"},{"path":"assets/export-tutorials/file-smooth.mp4","size":3221654,"hash":"sha256:363672889ea1bda88db246f3e5375e7796fc8baee7eab6acfa84c272c7689031"},{"path":"assets/export-tutorials/ios-hd.mp4","size":6152832,"hash":"sha256:5532f933492e41922837dbbdd2103f9f8385088c82e8c90bd9c643293ea4ddcd"},{"path":"assets/export-tutorials/ios-smooth.mp4","size":3638592,"hash":"sha256:ba0c0973df0002b76904af6f16f3730c9767b05db722cf2661f837a2702c2b13"},{"path":"assets/export-tutorials/leidian-hd.mp4","size":9531511,"hash":"sha256:15726a875aab87781503e68863599de8463d4d79e270074ced2d352fa02662df"},{"path":"assets/export-tutorials/leidian-smooth.mp4","size":4470017,"hash":"sha256:39fa0b7b0d73da70de8612e103cc4664cd0b62635fa8ef44adbe0fb0b2e2f073"},{"path":"assets/export-tutorials/mumu-hd.mp4","size":11539597,"hash":"sha256:b2e290455f59c4747b1eae0d9afa7e6a105a2313dc9c79e06b804d112283b989"},{"path":"assets/export-tutorials/mumu-smooth.mp4","size":5309229,"hash":"sha256:6b37fcab25567cdf798a254f5df868db85fa63e95f9003c1f58cd8b031f8721c"}]}''')
+
+          def stage(row):
+              target = Path(row["path"])
+              target.parent.mkdir(parents=True, exist_ok=True)
+              url = manifest["url"] + "/" + row["path"]
+              with urlopen(Request(url, headers={"User-Agent": "GuideMediaTransfer/1.0"}), timeout=120) as response:
+                  data = response.read(row["size"] + 1)
+              if len(data) != row["size"] or "sha256:" + hashlib.sha256(data).hexdigest() != row["hash"]:
+                  raise RuntimeError(f"Integrity check failed for {target}")
+              target.write_bytes(data)
+              print(f"Verified {target}")
+
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              list(pool.map(stage, manifest["files"]))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- export.html assets/export-tutorials
+          git commit -m 'Add device and channel tutorial with video renditions'
+          git push origin HEAD:refs/heads/codex-export-media-ready
