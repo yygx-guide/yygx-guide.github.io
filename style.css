@@ -401,7 +401,6 @@ html[data-theme="care"] .notice-board-latest,html[data-theme="care"] .notice-his
 .notice-board.is-release-highlight .notice-board-accent{box-shadow:0 0 0 3px rgba(165,61,47,.09)}
 @media(prefers-reduced-motion:reduce){
   .notice-board.is-release-highlight{animation:none!important}
-  .daily-announcement-more{transition:none}
 }
 
 /* 单行完整公告无独立日期栏时，标题占满通知行。 */
