@@ -60,6 +60,11 @@ const SITE_CONFIG = {
       title: '最新通知',
       items: [
         {
+          date: '2026.11.27',
+          title: '游戏更新',
+          body: `全渠道完成适配。`
+        },
+        {
           date: '2026.11.23',
           title: '新增恒山任务推演',
           body: `新增恒山任务推演`
@@ -98,19 +103,14 @@ const SITE_CONFIG = {
 
     // 首页版本更新弹窗：只展示两条重点，强调部分由 script.js 安全创建为 strong 节点。
     announcement: {
-      version: '0.3.30',
-      date: '2026.11.16',
-      title: '0.3.30 版本功能更新',
+      version: '2026.11.27',
+      date: '2026.11.27',
+      title: '游戏更新',
       items: [
         {
-          prefix: '新增',
-          emphasis: '鬼市推演',
-          suffix: ''
-        },
-        {
-          prefix: '自动洗脉优化：',
-          emphasis: '新增蓝、绿、白脉选择',
-          suffix: '，并提升洗脉速度。'
+          prefix: '',
+          emphasis: '全渠道完成适配',
+          suffix: '。'
         }
       ],
       moreLabel: '···',
