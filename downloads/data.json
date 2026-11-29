@@ -1,23 +1,36 @@
 {
   "schema": 1,
   "status": "ok",
-  "checkedAt": "2026-11-29T08:51:52+00:00",
+  "checkedAt": "2026-11-29T17:52:52+00:00",
   "platforms": {
     "android": {
       "current": {
-        "version": "0.3.37",
-        "build": 52,
-        "name": "yyhelper-0.3.37-52-android.apk",
-        "bytes": 13840695,
-        "sha256": "66f7c671d9b173d738bcd1e3d80c655e618867b279982d914ac0789330aa264a",
-        "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-android-b52-66f7c671d9b173d7/yyhelper-0.3.37-52-android.apk",
-        "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-android-b52-66f7c671d9b173d7",
-        "sourceUrl": "https://download.yanyuhelper.com/releases/android/52/download.html",
-        "date": "2026/11/28",
-        "notes": "- 修正部分导出存档时发生的问题\n",
-        "mirroredAt": "2026-11-28T11:15:06+00:00"
+        "version": "0.3.38",
+        "build": 53,
+        "name": "yyhelper-0.3.38-53-android.apk",
+        "bytes": 13842031,
+        "sha256": "516412a02962513d88a76f8b9ab583bc16a95fc95cbcbd3b96ad6a4deb50e666",
+        "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-android-b53-516412a02962513d/yyhelper-0.3.38-53-android.apk",
+        "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-android-b53-516412a02962513d",
+        "sourceUrl": "https://download.yanyuhelper.com/releases/android/53/download.html",
+        "date": "2026/11/29",
+        "notes": "- 修复鸿蒙文件解析（.har）失败的问题\n- 恒山事务模拟过程标出刻苦训练加成\n",
+        "mirroredAt": "2026-11-29T17:52:58+00:00"
       },
       "history": [
+        {
+          "version": "0.3.37",
+          "build": 52,
+          "name": "yyhelper-0.3.37-52-android.apk",
+          "bytes": 13840695,
+          "sha256": "66f7c671d9b173d738bcd1e3d80c655e618867b279982d914ac0789330aa264a",
+          "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-android-b52-66f7c671d9b173d7/yyhelper-0.3.37-52-android.apk",
+          "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-android-b52-66f7c671d9b173d7",
+          "sourceUrl": "https://download.yanyuhelper.com/releases/android/52/download.html",
+          "date": "2026/11/28",
+          "notes": "- 修正部分导出存档时发生的问题\n",
+          "mirroredAt": "2026-11-28T11:15:06+00:00"
+        },
         {
           "version": "0.3.35",
           "build": 50,
@@ -180,19 +193,32 @@
     },
     "windows": {
       "current": {
-        "version": "0.3.37",
-        "build": 52,
-        "name": "yyhelper-0.3.37-52-windows.exe",
-        "bytes": 16677427,
-        "sha256": "891a595b00988878999e9eb89ce2087bb35c041aad43fd3eac72c2f2cff98d88",
-        "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-windows-b52-891a595b00988878/yyhelper-0.3.37-52-windows.exe",
-        "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-windows-b52-891a595b00988878",
-        "sourceUrl": "https://download.yanyuhelper.com/releases/windows/52/download.html",
-        "date": "2026/11/28",
-        "notes": "- 修正部分导出存档时发生的问题\n",
-        "mirroredAt": "2026-11-28T11:15:11+00:00"
+        "version": "0.3.38",
+        "build": 53,
+        "name": "yyhelper-0.3.38-53-windows.exe",
+        "bytes": 16677822,
+        "sha256": "f1621314455f68ec4953c68afef8da377906b82a61ae88e7b52c79cbe05a4967",
+        "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-windows-b53-f1621314455f68ec/yyhelper-0.3.38-53-windows.exe",
+        "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-windows-b53-f1621314455f68ec",
+        "sourceUrl": "https://download.yanyuhelper.com/releases/windows/53/download.html",
+        "date": "2026/11/29",
+        "notes": "- 修复鸿蒙文件解析（.har）失败的问题\n- 恒山事务模拟过程标出刻苦训练加成\n",
+        "mirroredAt": "2026-11-29T17:53:03+00:00"
       },
       "history": [
+        {
+          "version": "0.3.37",
+          "build": 52,
+          "name": "yyhelper-0.3.37-52-windows.exe",
+          "bytes": 16677427,
+          "sha256": "891a595b00988878999e9eb89ce2087bb35c041aad43fd3eac72c2f2cff98d88",
+          "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-windows-b52-891a595b00988878/yyhelper-0.3.37-52-windows.exe",
+          "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-windows-b52-891a595b00988878",
+          "sourceUrl": "https://download.yanyuhelper.com/releases/windows/52/download.html",
+          "date": "2026/11/28",
+          "notes": "- 修正部分导出存档时发生的问题\n",
+          "mirroredAt": "2026-11-28T11:15:11+00:00"
+        },
         {
           "version": "0.3.35",
           "build": 50,
@@ -356,6 +382,15 @@
   },
   "error": null,
   "releases": [
+    {
+      "version": "0.3.38",
+      "build": 53,
+      "date": "2026/11/29",
+      "notesByPlatform": {
+        "android": "- 修复鸿蒙文件解析（.har）失败的问题\n- 恒山事务模拟过程标出刻苦训练加成",
+        "windows": "- 修复鸿蒙文件解析（.har）失败的问题\n- 恒山事务模拟过程标出刻苦训练加成"
+      }
+    },
     {
       "version": "0.3.37",
       "build": 52,
