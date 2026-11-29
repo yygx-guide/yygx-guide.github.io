@@ -61,7 +61,7 @@ const SITE_CONFIG = {
       items: [
         {
           date: '2026.11.27',
-          title: '0.3.30 版本功能更新',
+          title: '版本功能更新',
           body: `26.11.27游戏更新，全渠道完成适配。`
         },
         {
@@ -105,16 +105,14 @@ const SITE_CONFIG = {
     announcement: {
       version: '2026.11.27',
       date: '2026.11.27',
-      title: '0.3.30 版本功能更新',
+      title: '弹窗提醒',
       items: [
         {
           prefix: '26.11.27游戏更新，全渠道完成适配。',
           emphasis: '',
           suffix: ''
         }
-      ],
-      moreLabel: '···',
-      moreAriaLabel: '关闭版本更新'
+      ]
     },
 
     // 交流群三张卡片下方说明，以及点击卡片后的弹窗内容。
