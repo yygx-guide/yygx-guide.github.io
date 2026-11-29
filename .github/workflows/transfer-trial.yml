@@ -1,0 +1,68 @@
+name: Prepare trial downloads
+on:
+  push:
+    branches: [codex-trial-download-transfer]
+    paths: ['.github/workflows/transfer-trial.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Fetch and verify the four inputs
+        shell: bash
+        run: |
+          gh auth setup-git
+          git clone --branch main --single-branch --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" checkout
+          cd checkout
+          python3 - <<'PY'
+          import hashlib
+          import json
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          from urllib.parse import quote
+          from urllib.request import Request, urlopen
+
+          def read(url):
+              req = Request(url, headers={"User-Agent": "YanyuGitHubMirror/1.0", "Cache-Control": "no-cache"})
+              with urlopen(req, timeout=80) as response:
+                  return response.read()
+
+          def save(name, data, sha, size):
+              if len(data) != size or hashlib.sha256(data).hexdigest() != sha:
+                  raise RuntimeError(f"Attachment does not match: {name}")
+              path = Path(name)
+              path.parent.mkdir(parents=True, exist_ok=True)
+              path.write_bytes(data)
+              print(f"{path.name}: verified {size} bytes")
+
+          def package(platform, build, name, sha, size):
+              root = f"https://download.yanyuhelper.com/releases/{platform}/{build}/"
+              manifest = json.loads(read(root + "package.json"))
+              if manifest["sha256"] != sha or manifest["bytes"] != size:
+                  raise RuntimeError(f"Release differs: {platform} {build}")
+              parts = [read(root + quote(p, safe="")) for p in manifest["parts"]]
+              save(name, b"".join(parts), sha, size)
+
+          def game_save(name, sha, size):
+              data = read("https://polka-viaduct-03.beacon.host/" + quote(name, safe=""))
+              save(f"assets/files/{name}", data, sha, size)
+
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              jobs = [
+                  pool.submit(package, "windows", 53, "downloads/trial/烟雨江湖-电脑版.exe", "f1621314455f68ec4953c68afef8da377906b82a61ae88e7b52c79cbe05a4967", 16677822),
+                  pool.submit(package, "android", 52, "assets/files/烟雨助手-手机版.apk", "66f7c671d9b173d738bcd1e3d80c655e618867b279982d914ac0789330aa264a", 13840695),
+                  pool.submit(game_save, "一沐之夏.yy", "4da903a186b197497ad035a0764c3688cd53d7b43c00ca0bb81115d656caa8f3", 2745050),
+                  pool.submit(game_save, "西柚初.yy", "3eeeb6e4b5cedb663b6379d99366a052764454ea67df5b156a0ec5ea1d788675", 635090),
+              ]
+              for job in jobs:
+                  job.result()
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- assets/files downloads/trial
+          git commit -m 'Add verified trial download files'
+          git push origin HEAD:refs/heads/codex-trial-download-ready
