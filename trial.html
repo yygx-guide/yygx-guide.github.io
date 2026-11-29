@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html data-theme="bright" lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="theme-color" content="#ece5d6"/>
+  <meta name="description" content="烟雨助手 2.1 试用说明。"/>
+  <title>2.1 | 试用说明 · 烟雨助手</title>
+  <link href="./assets/app-icon.png" rel="icon" type="image/png"/>
+  <link href="./style.css?v=20261116-v031" rel="stylesheet"/>
+  <link href="./guide-page.css?v=20261128-player" rel="stylesheet"/>
+  <style>
+    .footer{display:flex;flex-direction:column;gap:5px;margin-top:30px;padding:24px 0 34px;border-top:1px solid var(--line);color:var(--muted-light);font-size:12px;text-align:center}
+    /* 路径层级轻微加强；标题不再重复编号 */
+    .guide-breadcrumb{
+      display:inline-flex;
+      flex-wrap:wrap;
+      width:fit-content;
+      max-width:100%;
+      padding:7px 11px;
+      border:1px solid rgba(49,89,77,.20);
+      border-radius:5px;
+      background:rgba(251,248,239,.58);
+    }
+    html[data-theme="care"] .guide-breadcrumb{
+      border-color:rgba(159,197,184,.24);
+      background:rgba(37,39,42,.48);
+    }
+    .guide-page-heading .guide-kicker{display:none}
+    /* 正文采用浅纸白内容面，增强可读性，但保留原有步骤层级 */
+    .guide-step-content{
+      min-width:0;
+      padding:13px 16px 15px;
+      border:1px solid rgba(49,89,77,.18);
+      border-radius:6px;
+      background:rgba(251,248,239,.96);
+      box-shadow:0 6px 18px rgba(57,48,36,.045);
+    }
+    .guide-step-content h3{margin:0 0 9px;font-size:18px}
+    .guide-step-content p,.guide-step-content li{
+      color:#3f4a41;font-size:14px;font-weight:400;line-height:1.9;
+    }
+    .guide-step-content strong{color:var(--pine-deep);font-weight:400}
+    .trial-credentials{display:grid;gap:9px;margin-top:11px}
+    .trial-credential-row{
+      display:flex;align-items:center;gap:12px;min-height:49px;
+      padding:7px 9px 7px 13px;border:1px solid rgba(49,89,77,.18);
+      border-radius:5px;background:rgba(236,229,214,.30);
+    }
+    .trial-credential-label{flex:0 0 34px;color:var(--pine-deep);font-size:13px;font-weight:700}
+    .trial-credential-value{
+      flex:1;min-width:0;color:var(--ink);
+      font:600 14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;
+      letter-spacing:.035em;overflow-wrap:anywhere;
+    }
+    .trial-copy-button{
+      flex:none;min-width:64px;min-height:32px;padding:5px 11px;
+      border:1px solid rgba(49,89,77,.28);border-radius:4px;
+      background:rgba(49,89,77,.075);color:var(--pine-deep);
+      font:600 12px var(--sans);cursor:pointer;
+      transition:background .18s,border-color .18s,transform .18s;
+    }
+    .trial-copy-button:hover{border-color:var(--pine);background:rgba(49,89,77,.14);transform:translateY(-1px)}
+    .trial-copy-button:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+    .trial-save-note{margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.8}
+
+    /* 备用安装包与存档：默认收起，使用清晰但克制的可展开提示 */
+    .trial-disclosure{
+      margin-top:12px;
+      overflow:hidden;
+      border:1px solid rgba(49,89,77,.24);
+      border-radius:5px;
+      background:rgba(49,89,77,.045);
+      transition:border-color .18s,background .18s;
+    }
+    .trial-disclosure:hover,
+    .trial-disclosure[open]{
+      border-color:rgba(49,89,77,.42);
+      background:rgba(49,89,77,.075);
+    }
+    .trial-disclosure summary{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      min-height:48px;
+      padding:10px 13px;
+      color:var(--pine-deep);
+      font-size:13px;
+      font-weight:700;
+      line-height:1.65;
+      cursor:pointer;
+      list-style:none;
+      user-select:none;
+    }
+    .trial-disclosure summary::-webkit-details-marker{display:none}
+    .trial-disclosure summary::after{
+      content:"⌄";
+      flex:none;
+      display:grid;
+      place-items:center;
+      width:23px;
+      height:23px;
+      border:1px solid rgba(49,89,77,.25);
+      border-radius:50%;
+      color:var(--pine);
+      font-size:17px;
+      font-weight:500;
+      line-height:1;
+      transition:transform .18s,background .18s;
+    }
+    .trial-disclosure[open] summary::after{
+      transform:rotate(180deg);
+      background:rgba(49,89,77,.08);
+    }
+    .trial-disclosure summary:focus-visible{
+      outline:2px solid var(--pine);
+      outline-offset:-3px;
+    }
+    .trial-disclosure-body{
+      padding:0 13px 13px;
+      border-top:1px solid rgba(49,89,77,.14);
+    }
+    .trial-disclosure-body>p:first-child{margin-top:10px}
+    .trial-disclosure-body .export-options{margin-top:10px}
+    .trial-disclosure-note{
+      margin:10px 0 0;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.8;
+    }
+    html[data-theme="care"] .trial-disclosure{
+      border-color:rgba(159,197,184,.25);
+      background:rgba(159,197,184,.045);
+    }
+    html[data-theme="care"] .trial-disclosure:hover,
+    html[data-theme="care"] .trial-disclosure[open]{
+      border-color:rgba(159,197,184,.43);
+      background:rgba(159,197,184,.085);
+    }
+    html[data-theme="care"] .trial-disclosure summary{color:#c4d9cf}
+    html[data-theme="care"] .trial-disclosure summary::after{
+      border-color:rgba(159,197,184,.3);
+      color:#c4d9cf;
+    }
+    html[data-theme="care"] .trial-disclosure-body{border-top-color:rgba(159,197,184,.2)}
+    @media(max-width:700px){
+      .trial-disclosure summary{min-height:46px;padding:9px 11px;font-size:12.5px}
+      .trial-disclosure-body{padding:0 11px 11px}
+    }
+
+    html[data-theme="care"] .guide-step-content{
+      border-color:rgba(159,197,184,.22);background:rgba(37,39,42,.94);
+      box-shadow:0 8px 20px rgba(0,0,0,.16);
+    }
+    html[data-theme="care"] .guide-step-content p,
+    html[data-theme="care"] .guide-step-content li{color:#d5d8d1}
+    html[data-theme="care"] .trial-credential-row{border-color:rgba(159,197,184,.22);background:rgba(255,255,255,.045)}
+    html[data-theme="care"] .trial-credential-value{color:var(--ink)}
+    html[data-theme="care"] .trial-copy-button{
+      border-color:rgba(159,197,184,.3);background:rgba(159,197,184,.09);color:var(--pine-deep);
+    }
+    html[data-theme="care"] .trial-copy-button:hover{background:rgba(159,197,184,.16)}
+    @media(max-width:700px){
+      .guide-step-content{padding:12px 13px 14px}
+      .guide-step-content h3{font-size:17px}
+      .guide-step-content p,.guide-step-content li{font-size:13.5px;font-weight:400}
+      .guide-step-content strong{font-weight:400}
+      .trial-credential-row{gap:8px;padding-left:10px}
+      .trial-copy-button{min-width:60px;padding-inline:9px}
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a aria-label="烟雨助手使用指南首页" class="brand" href="./index.html#top">
+      <img alt="烟雨助手图标" class="brand-logo" src="./assets/app-icon.png"/>
+      <span class="brand-titles">
+        <span class="brand-title">烟雨助手</span>
+        <span class="brand-sub">使用指南 · 教程与交流</span>
+      </span>
+    </a>
+    <nav aria-label="页面导航" class="toplinks">
+      <a href="./index.html#start">使用流程</a>
+      <a href="./index.html#community">游戏交流</a>
+      <div aria-label="语言切换" class="lang-switch" role="group">
+        <button aria-pressed="true" class="lang-option" data-lang="simplified" type="button">简体</button>
+        <button aria-pressed="false" class="lang-option" data-lang="traditional" type="button">繁體</button>
+      </div>
+      <button aria-pressed="false" class="theme-btn" id="themeButton" type="button">☾ 护眼</button>
+    </nav>
+  </header>
+
+  <main class="guide-main" id="top">
+    <nav class="guide-breadcrumb" aria-label="当前位置">
+      <a href="./index.html">首页</a>
+      <span aria-hidden="true">/</span>
+      <span>02 试用与授权</span>
+      <span aria-hidden="true">/</span>
+      <span>2.1 试用说明</span>
+    </nav>
+
+    <header class="guide-page-heading">
+      <h1>试用说明</h1>
+    </header>
+
+    <aside class="guide-announcement" aria-label="说明">
+      <span class="guide-announcement-mark" aria-hidden="true">💡</span>
+      <p><strong>说明：</strong>以下为<strong>私人试用账号</strong>，需配合私人演示存档使用，<strong>不能用于大家的游戏存档</strong>😢。仅供大家体验和了解功能哦～</p>
+    </aside>
+
+    <section class="guide-section" aria-labelledby="trialTitle">
+      <div class="guide-section-heading">
+        <h2 id="trialTitle">功能的试用</h2>
+      </div>
+
+      <ol class="guide-steps">
+        <li class="guide-step">
+          <span class="guide-step-number">1</span>
+          <div class="guide-step-content">
+            <h3>下载安装</h3>
+            <p>
+              <strong>下载链接：</strong><a class="guide-text-link" href="https://download.yyhelper.app/" target="_blank" rel="noopener noreferrer">https://download.yyhelper.app/</a><br/>
+              根据设备选择 <strong>Android</strong> 或 <strong>Windows</strong> 下载渠道。<br/>
+              下载完成后，根据页面提示完成安装。
+            </p>
+            <details class="trial-disclosure">
+              <summary>上方链接无法下载？点击这里展开备用安装包</summary>
+              <div class="trial-disclosure-body">
+                <p class="trial-disclosure-note">
+                  以下安装包版本可能不是最新版本，但不影响本次试用功能体验。安装后如出现版本更新提示，可先忽略，继续体验即可。
+                </p>
+                <div class="export-options">
+                  <a class="export-option" href="assets/files/烟雨助手-手机版.apk" download>
+                    <span class="export-symbol" aria-hidden="true">安</span>
+                    <span class="export-option-text">
+                      <strong>烟雨助手-手机版.apk</strong>
+                      <small>13.84 MB</small>
+                    </span>
+                    <span class="export-arrow" aria-hidden="true">↓</span>
+                  </a>
+                  <a class="export-option" href="https://yygx-guide.github.io/downloads/trial/烟雨江湖-电脑版.exe" download="烟雨江湖-电脑版.exe">
+                    <span class="export-symbol" aria-hidden="true">电</span>
+                    <span class="export-option-text">
+                      <strong>烟雨江湖-电脑版.exe</strong>
+                      <small>16.68 MB</small>
+                    </span>
+                    <span class="export-arrow" aria-hidden="true">↓</span>
+                  </a>
+                </div>
+                <p class="trial-disclosure-note">如电脑版下载失败，可前往<a class="guide-text-link" href="https://download.yanyuhelper.com/releases/windows/53/download.html" target="_blank" rel="noopener noreferrer">官方下载安装页 ↗</a>下载同一版本。</p>
+              </div>
+            </details>
+            
+          </div>
+        </li>
+
+        <li class="guide-step">
+          <span class="guide-step-number">2</span>
+          <div class="guide-step-content">
+            <h3>登录助手 App</h3>
+            <p>打开软件，输入以下账号和密码：</p>
+            <div class="trial-credentials">
+              <div class="trial-credential-row">
+                <span class="trial-credential-label">账号</span>
+                <code class="trial-credential-value">a123456</code>
+                <button class="trial-copy-button" type="button" data-copy-value="a123456">复制</button>
+              </div>
+              <div class="trial-credential-row">
+                <span class="trial-credential-label">密码</span>
+                <code class="trial-credential-value">a123456</code>
+                <button class="trial-copy-button" type="button" data-copy-value="a123456">复制</button>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="guide-step">
+          <span class="guide-step-number">3</span>
+          <div class="guide-step-content">
+            <h3>下载存档</h3>
+            <ul>
+              <li>在菜单栏点击「<strong>存档</strong>」</li>
+              <li>右上角点击「<strong>云端存档</strong>」</li>
+              <li>选择一个存档，点击「<strong>下载</strong>」</li>
+              <li>存档下载到本地后，点击「<strong>加载</strong>」</li>
+            </ul>
+            <details class="trial-disclosure">
+              <summary>云端存档没有可用存档？点击这里展开备用存档</summary>
+              <div class="trial-disclosure-body">
+                <p>
+                  <strong>一沐之夏：</strong>百级存档，解锁所有支线等；<strong>西柚初：</strong>90级存档。
+                </p>
+                <p>
+                  如果云端存档中没有可用存档（例如被删除），可以使用以下存档。下载后，在软件的「存档」页面导入。
+                </p>
+                <div class="export-options">
+                  <a class="export-option" href="assets/files/一沐之夏.yy" download>
+                    <span class="export-symbol" aria-hidden="true">档</span>
+                    <span class="export-option-text">
+                      <strong>一沐之夏.yy</strong>
+                      <small>2.75 MB</small>
+                    </span>
+                    <span class="export-arrow" aria-hidden="true">↓</span>
+                  </a>
+                  <a class="export-option" href="assets/files/西柚初.yy" download>
+                    <span class="export-symbol" aria-hidden="true">档</span>
+                    <span class="export-option-text">
+                      <strong>西柚初.yy</strong>
+                      <small>635.09 KB</small>
+                    </span>
+                    <span class="export-arrow" aria-hidden="true">↓</span>
+                  </a>
+                </div>
+              </div>
+            </details>
+            <p class="trial-save-note">💡 <strong>说明：</strong>这里提供的是私人演示存档，请不要将自己的存档发给陌生人哦～</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <div class="guide-back-row">
+      <a class="main-button" href="./index.html#start">返回使用指南首页 <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>烟雨助手 · 使用指南</span>
+    <span>独立整理的使用资料 · 非游戏官方页面</span>
+  </footer>
+</div>
+
+<script src="./lang-map.js"></script>
+<script>
+(() => {
+  const themeButton = document.getElementById('themeButton');
+  const applyTheme = theme => {
+    const care = theme === 'care';
+    document.documentElement.dataset.theme = care ? 'care' : 'bright';
+    themeButton.textContent = care ? '☀ 明亮' : '☾ 护眼';
+    themeButton.setAttribute('aria-label', care ? '切换明亮主题' : '切换护眼主题');
+    themeButton.setAttribute('aria-pressed', String(care));
+  };
+  applyTheme('bright');
+  themeButton.addEventListener('click', () => {
+    applyTheme(document.documentElement.dataset.theme === 'care' ? 'bright' : 'care');
+  });
+
+  const trad = typeof GX_TRADITIONAL_MAP !== 'undefined'
+    ? GX_TRADITIONAL_MAP : { phrases: {}, chars: {} };
+  const sourceNodes = new WeakMap();
+  const toTraditional = value => {
+    const result = Object.prototype.hasOwnProperty.call(trad.phrases || {}, value)
+      ? trad.phrases[value]
+      : Array.from(value, char => (trad.chars || {})[char] || char).join('');
+    return result.replace(/游戲/g, '遊戲').replace(/賬號/g, '帳號').replace(/軟件/g, '軟體');
+  };
+  let language = 'simplified';
+  const convert = value => language === 'traditional' ? toTraditional(value) : value;
+  const refreshLanguage = () => {
+    document.documentElement.lang = language === 'traditional' ? 'zh-Hant' : 'zh-CN';
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement?.closest('script,style,noscript,.lang-switch')) continue;
+      let record = sourceNodes.get(node);
+      if (!record || record.display !== node.nodeValue) {
+        record = { source: node.nodeValue, display: node.nodeValue };
+      }
+      const display = convert(record.source);
+      if (node.nodeValue !== display) node.nodeValue = display;
+      record.display = display;
+      sourceNodes.set(node, record);
+    }
+    document.querySelectorAll('.lang-option').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.lang === language));
+    });
+  };
+  try {
+    language = localStorage.getItem('guanxing-language') === 'traditional' ? 'traditional' : 'simplified';
+  } catch (_) {}
+  document.querySelectorAll('.lang-option').forEach(button => {
+    button.addEventListener('click', () => {
+      language = button.dataset.lang === 'traditional' ? 'traditional' : 'simplified';
+      try { localStorage.setItem('guanxing-language', language); } catch (_) {}
+      refreshLanguage();
+    });
+  });
+  refreshLanguage();
+
+  // 账号与密码一键复制；优先使用 Clipboard API，失败时回退到传统复制方式。
+  document.querySelectorAll('[data-copy-value]').forEach(button => {
+    let resetTimer;
+    button.addEventListener('click', async () => {
+      const value = button.dataset.copyValue || '';
+      let copied = false;
+      try {
+        if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard API unavailable');
+        await navigator.clipboard.writeText(value);
+        copied = true;
+      } catch (_) {
+        const field = document.createElement('textarea');
+        field.value = value;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        field.style.pointerEvents = 'none';
+        document.body.appendChild(field);
+        field.select();
+        try { copied = document.execCommand('copy'); } catch (_) { copied = false; }
+        field.remove();
+      }
+      button.textContent = copied ? '已复制' : '复制失败';
+      refreshLanguage();
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        button.textContent = '复制';
+        refreshLanguage();
+      }, 1400);
+    });
+  });
+})();
+</script>
+</body>
+</html>
+

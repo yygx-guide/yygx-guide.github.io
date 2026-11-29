@@ -5,13 +5,16 @@
   let refreshLang = () => {}; // 简繁切换初始化后由此刷新动态内容
   const valid = value => typeof value === 'string' && /^https?:\/\//i.test(value.trim()) ? value.trim() : '';
   const fullGuide = valid(cfg.fullGuideUrl);
-  const configuredIntro = typeof cfg.introUrl === 'string' ? cfg.introUrl.trim() : '';
-  const intro = configuredIntro.startsWith('./') ? configuredIntro : valid(configuredIntro) || fullGuide;
+  const guidePath = value => {
+    const path = typeof value === 'string' ? value.trim() : '';
+    return path.startsWith('./') ? path : valid(path);
+  };
+  const intro = guidePath(cfg.introUrl) || fullGuide;
   const setHref = (id,url) => { const el=byId(id);if(el){el.href=url||'#';el.dataset.empty=url?'false':'true';} };
   const appDownloadUrl = valid(cfg.appDownloadUrl);
   setHref('appDownloadLink',appDownloadUrl);
   setHref('noticeIntroLink',intro);
-  setHref('trialGuideLink',valid(cfg.trialUrl) || intro); // 2.1 试用说明
+  setHref('trialGuideLink',guidePath(cfg.trialUrl) || intro); // 2.1 试用说明
   setHref('trialLink',valid(cfg.featureNoticeUrl) || fullGuide); // 04 功能试用须知
   setHref('licenseGuideLink',valid(cfg.licenseGuideUrl) || fullGuide);
   setHref('storeLink',valid(cfg.storeUrl)); // 授权说明弹窗中的店铺入口
