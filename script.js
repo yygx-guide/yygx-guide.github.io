@@ -249,7 +249,7 @@
     }
   }
   putText('dailyAnnouncementTitle',
-    typeof releaseNoticeConfig.title === 'string' ? releaseNoticeConfig.title : '0.3.30 版本功能更新');
+    typeof releaseNoticeConfig.title === 'string' ? releaseNoticeConfig.title : '弹窗提醒');
   const releaseCopy = byId('dailyAnnouncementCopy');
   if (releaseCopy && Array.isArray(releaseNoticeConfig.items)) {
     const releaseParagraphs = releaseNoticeConfig.items.slice(0, 2)
@@ -269,15 +269,6 @@
     releaseCopy.replaceChildren(...releaseParagraphs);
   }
 
-  const releaseDismiss = byId('dailyAnnouncementDismiss');
-  if (releaseDismiss) {
-    releaseDismiss.textContent = typeof releaseNoticeConfig.moreLabel === 'string' ? releaseNoticeConfig.moreLabel : '···';
-    const dismissLabel = typeof releaseNoticeConfig.moreAriaLabel === 'string'
-      ? releaseNoticeConfig.moreAriaLabel : '关闭版本更新';
-    releaseDismiss.setAttribute('aria-label', dismissLabel);
-    releaseDismiss.title = dismissLabel;
-    releaseDismiss.addEventListener('click', () => byId('dailyAnnouncementModal')?.close());
-  }
   refreshLang();
 
   // 首页最新通知仅在一个新版本首次展示后轻柔提示一次；按版本记录，不会每次刷新都闪动。
