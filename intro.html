@@ -184,6 +184,129 @@ html[data-theme="care"] .support-status-pending{
 }
 html[data-theme="care"] .support-status-pending::before{content:"—"}
 
+
+/* 2026-11-29：提升使用前须知的正文可读性，延续试用说明页的浅纸白内容面。 */
+.support-card{
+  border-color:rgba(49,89,77,.22);
+  background:rgba(251,248,239,.97);
+  box-shadow:0 7px 20px rgba(57,48,36,.065);
+}
+.support-details>div{border-color:rgba(49,89,77,.18)}
+.support-details dt{
+  color:var(--pine-deep);
+  font-size:13px;
+  font-weight:750;
+}
+.support-details dd{
+  color:#3f4a41;
+  font-size:14px;
+  font-weight:500;
+  line-height:1.9;
+}
+.support-note{
+  border-left-color:rgba(49,89,77,.42);
+  background:rgba(236,229,214,.46);
+}
+.support-note strong{color:var(--pine-deep);font-size:13px;font-weight:750}
+.support-note p{
+  color:#3f4a41;
+  font-size:13.5px;
+  font-weight:500;
+  line-height:1.9;
+}
+.guide-section-intro{
+  color:#465047;
+  font-size:14px;
+  font-weight:500;
+  line-height:1.85;
+}
+.guide-section-version{color:#303b32;font-size:14px;font-weight:700}
+
+/* 初次使用流程：正文使用浅纸白卡片，标题仍保持原有层级。 */
+.guide-step-content{
+  min-width:0;
+  padding:13px 16px 15px;
+  border:1px solid rgba(49,89,77,.18);
+  border-radius:6px;
+  background:rgba(251,248,239,.97);
+  box-shadow:0 6px 18px rgba(57,60,49,.045);
+}
+.guide-step-content h3{margin:0 0 9px;font-size:18px}
+.guide-step-content p,
+.guide-step-content li{
+  color:#3f4a41;
+  font-size:14px;
+  font-weight:500;
+  line-height:1.9;
+}
+.guide-step-content strong{color:var(--pine-deep);font-weight:750}
+.guide-step-content ul{gap:8px}
+.guide-step-content li::marker{color:var(--pine)}
+.guide-step-content .guide-text-link{font-weight:650}
+
+/* 常见问题保持原有纵向排布，仅加强文字对比度与阅读区域。 */
+.guide-question{
+  margin:0 0 11px;
+  padding:15px 17px;
+  border:1px solid rgba(49,89,77,.17);
+  border-radius:6px;
+  background:rgba(251,248,239,.94);
+}
+.guide-question:first-child{padding-top:15px}
+.guide-question h3{margin:0 0 8px;font-size:18px}
+.guide-question p{
+  color:#3f4a41;
+  font-size:14px;
+  font-weight:500;
+  line-height:1.9;
+}
+.guide-video-intro{color:#3f4a41;font-size:14px;font-weight:600}
+.guide-video-topics,.guide-video-fallback{color:#4d584f;font-size:13px}
+
+/* 护眼模式：对应切换为深色卡片与清晰的浅色正文。 */
+html[data-theme="care"] .support-card{
+  border-color:rgba(159,197,184,.27);
+  background:rgba(25,29,29,.96);
+}
+html[data-theme="care"] .support-details>div{border-color:rgba(159,197,184,.2)}
+html[data-theme="care"] .support-details dt{color:#c4dfd2}
+html[data-theme="care"] .support-details dd{color:#e0e1db}
+html[data-theme="care"] .support-note{
+  border-left-color:rgba(159,197,184,.5);
+  background:rgba(255,255,255,.055);
+}
+html[data-theme="care"] .support-note strong{color:#c4dfd2}
+html[data-theme="care"] .support-note p{color:#d7d8d1}
+html[data-theme="care"] .guide-section-intro,
+html[data-theme="care"] .guide-section-version{color:#d5d8d1}
+html[data-theme="care"] .guide-step-content{
+  border-color:rgba(159,197,184,.22);
+  background:rgba(37,39,42,.96);
+  box-shadow:0 8px 20px rgba(0,0,0,.16);
+}
+html[data-theme="care"] .guide-step-content p,
+html[data-theme="care"] .guide-step-content li{color:#dce0d9}
+html[data-theme="care"] .guide-step-content strong{color:#c4dfd2}
+html[data-theme="care"] .guide-question{
+  border-color:rgba(159,197,184,.2);
+  background:rgba(37,39,42,.94);
+}
+html[data-theme="care"] .guide-question p{color:#dce0d9}
+html[data-theme="care"] .guide-video-intro,
+html[data-theme="care"] .guide-video-topics,
+html[data-theme="care"] .guide-video-fallback{color:#d2d5cf}
+
+@media(max-width:700px){
+  .support-details dd{font-size:14px}
+  .support-note p{font-size:13.5px}
+  .guide-step-content{padding:12px 13px 14px}
+  .guide-step-content h3{font-size:17px}
+  .guide-step-content p,.guide-step-content li{font-size:13.5px}
+  .guide-question{padding:13px 14px}
+  .guide-question h3{font-size:17px}
+  .guide-question p{font-size:13.5px}
+}
+
 </style>
   <link rel="stylesheet" href="shop-float.css?v=20261128-shop-float"/>\n</head>
 <body>
