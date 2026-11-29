@@ -60,9 +60,9 @@ const SITE_CONFIG = {
       title: '最新通知',
       items: [
         {
-          date: '2026.11.27',
-          title: '游戏更新',
-          body: `全渠道完成适配。`
+          date: '',
+          title: '26.11.27游戏更新，全渠道完成适配。',
+          body: ``
         },
         {
           date: '2026.11.23',
@@ -104,15 +104,9 @@ const SITE_CONFIG = {
     // 首页版本更新弹窗：只展示两条重点，强调部分由 script.js 安全创建为 strong 节点。
     announcement: {
       version: '2026.11.27',
-      date: '2026.11.27',
-      title: '游戏更新',
-      items: [
-        {
-          prefix: '',
-          emphasis: '全渠道完成适配',
-          suffix: '。'
-        }
-      ],
+      date: '',
+      title: '26.11.27游戏更新，全渠道完成适配。',
+      items: [],
       moreLabel: '···',
       moreAriaLabel: '关闭版本更新'
     },
