@@ -42,8 +42,12 @@
     <div class="notice-board-content">
       <div class="notice-board-latest" id="latestNoticeList" aria-label="最近两条通知">
         <!-- 备用内容：正常访问时，script.js 根据 config.js 自动生成通知 -->
-        <article class="notice-item notice-item-no-date">
-          <div class="notice-item-main"><strong class="notice-item-title">26.11.27游戏更新，全渠道完成适配。</strong></div>
+        <article class="notice-item">
+          <div class="notice-item-meta"><time datetime="2026-11-27">2026.11.27</time></div>
+          <div class="notice-item-main">
+            <strong class="notice-item-title">0.3.30 版本功能更新</strong>
+            <p class="notice-item-text">26.11.27游戏更新，全渠道完成适配。</p>
+          </div>
         </article>
       </div>
       <details class="notice-history" id="historyBulletin">
@@ -251,14 +255,16 @@
 <!-- 版本更新弹窗：日期、两条重点内容及关闭文案统一在 config.js 中维护 -->
 <dialog aria-labelledby="dailyAnnouncementTitle" aria-describedby="dailyAnnouncementCopy" class="modal daily-announcement-modal" id="dailyAnnouncementModal">
   <div class="modal-top">
-    <div class="daily-announcement-meta" hidden>
-      <time class="modal-kicker daily-announcement-date" id="dailyAnnouncementDate"></time>
+    <div class="daily-announcement-meta">
+      <time class="modal-kicker daily-announcement-date" id="dailyAnnouncementDate" datetime="2026-11-27">2026.11.27</time>
       <span class="daily-announcement-edition">版本更新</span>
     </div>
   </div>
   <div class="modal-body">
-    <h2 id="dailyAnnouncementTitle" tabindex="-1" autofocus>26.11.27游戏更新，全渠道完成适配。</h2>
-    <div class="daily-announcement-copy" id="dailyAnnouncementCopy"></div>
+    <h2 id="dailyAnnouncementTitle" tabindex="-1" autofocus>0.3.30 版本功能更新</h2>
+    <div class="daily-announcement-copy" id="dailyAnnouncementCopy">
+      <p class="announcement-feature announcement-feature-primary">26.11.27游戏更新，全渠道完成适配。</p>
+    </div>
     <div class="daily-announcement-more-row">
       <button class="daily-announcement-more" id="dailyAnnouncementDismiss" type="button" aria-label="关闭版本更新" title="关闭版本更新">···</button>
     </div>
@@ -267,7 +273,7 @@
     </div>
   </div>
 </dialog>
-<script src="config.js?v=20261129-fullannouncement"></script><script src="lang-map.js?v=20261122-nav-direct"></script><script src="script.js?v=20261129-fullannouncement"></script>
+<script src="config.js?v=20261129-bodycopy"></script><script src="lang-map.js?v=20261122-nav-direct"></script><script src="script.js?v=20261129-fullannouncement"></script>
 <style>
 /* 导航卡片按压反馈与整页切换 */
 .nav-card{cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
