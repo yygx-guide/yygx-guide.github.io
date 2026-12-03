@@ -14,7 +14,7 @@ a{color:#345e4e;text-underline-offset:4px}.error{color:#76392c;font-weight:600}
   <p>如果您受到影响，请填写烟雨助手 App 的账号（用户名）或注册邮箱，方便我们统一登记、核算受影响的时间。我们会继续研究解决方案。</p>
   <p class="freeze"><strong>登记后，您的烟雨助手账号可能会在提交当天或次日被冻结。敬请理解。</strong></p>
   <p class="deadline">登记截止时间为 <strong>2026 年 12 月 16 日 23:59（北京时间）</strong>。</p>
-</section><noscript><p>请启用 JavaScript 后提交登记。</p></noscript><form id="registration">
+</section><noscript><p>请启用 JavaScript 后提交登记。</p></noscript><form id="registration" method="post">
   <label>烟雨助手 App 账号 / 邮箱 <span class="suffix">（必填）</span>
     <input name="account" type="text" maxlength="254" required autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="account-hint">
     <small id="account-hint">填用户名或注册邮箱，任选一项。请勿填写密码或验证码。</small>
@@ -26,7 +26,7 @@ a{color:#345e4e;text-underline-offset:4px}.error{color:#76392c;font-weight:600}
     </div>
   </fieldset>
   <label>补充说明 <span class="suffix">（选填）</span><textarea name="note" maxlength="500" rows="3"></textarea></label>
-  <button type="submit">提交登记</button>
+  <button type="submit" disabled>提交登记</button>
 <p id="registration-status" role="status" hidden></p></form></main><script>const form = document.getElementById("registration");
 const status = document.getElementById("registration-status");
 const button = form.querySelector("button");
@@ -34,6 +34,8 @@ const deadline = Date.parse("2026-12-17T00:00:00+08:00");
 const endpoints = ["https://yyhelper-impact-registration.worker.beacon.host/submit", "https://yyhelper-impact-registration.wirymeter4.chatgpt.site/submit"];
 if (Date.now() >= deadline) {
   form.replaceChildren("登记已截止。");
+} else {
+  button.disabled = false;
 }
 form.addEventListener("submit", async event => {
   event.preventDefault();
