@@ -14,7 +14,7 @@
 const SITE_CONFIG = {
   // ======================== A. 功能开关与首页 ========================
   // true = 每次打开/刷新网页弹窗；false = 不自动弹窗。
-  dailyAnnouncementEnabled: true,
+  dailyAnnouncementEnabled: false,
   // 首页标题下方绿色圆点后的说明
   homepageNotice: '使用教程持续更新 · 操作说明同步完善',
   // 首页绿色圆点下面第二行：小字号显示，适合放更名、教程更新说明。
