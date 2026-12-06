@@ -343,6 +343,17 @@ html[data-theme="care"] .guide-text-version .guide-text-card li{color:#dce0d9}
   .guide-text-version .guide-text-card li{font-size:13.5px}
 }
 
+
+/* 安卓设备要求：区分新旧游戏版本，并突出新版本导出限制。 */
+.android-device-requirements{display:grid;gap:3px}
+.android-device-warning{
+  display:block;
+  margin-top:4px;
+  color:#a63f31;
+  font-size:12.5px;
+  font-weight:700;
+}
+html[data-theme="care"] .android-device-warning{color:#e6a092}
 </style>
   <link rel="stylesheet" href="shop-float.css?v=20261128-shop-float"/>\n</head>
 <body>
@@ -399,7 +410,7 @@ html[data-theme="care"] .guide-text-version .guide-text-card li{color:#dce0d9}
             <span class="support-status">已完成适配</span>
           </div>
           <dl class="support-details">
-            <div><dt>设备要求</dt><dd>安卓手机 或 Windows 电脑</dd></div>
+            <div><dt>设备要求</dt><dd class="android-device-requirements"><span>游戏新版本：Windows 电脑</span><span>旧版本：安卓手机 或 Windows 电脑</span><span class="android-device-warning">游戏新版本已不支持安卓手机直接导出</span></dd></div>
           </dl>
           <div class="support-note">
             <strong>补充说明</strong>
@@ -482,7 +493,7 @@ html[data-theme="care"] .guide-text-version .guide-text-card li{color:#dce0d9}
           </dl>
           <div class="support-note">
             <strong>补充说明</strong>
-            <p>由于先行服更新频繁且可能暗改计算公式，为避免预测结果与游戏结果相差较大，通常不适配。购买前请确认能够接受先行服可能在授权码有效期内长期未适配的情况，介意者请勿下单。</p>
+            <p>目前 iOS 设备已无法直接导出存档。由于安卓与 iOS 双端数据互通，可参考安卓端的存档导出方法获取存档，之后即可正常使用。</p>
           </div>
         </article>
       </div>
