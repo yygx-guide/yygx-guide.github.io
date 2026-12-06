@@ -1,0 +1,44 @@
+name: Stage ADB tutorial
+on:
+  push:
+    branches: [codex-adb-tutorial-transfer]
+    paths: ['.github/workflows/transfer-adb.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Import and verify the ADB guide and videos
+        shell: bash
+        run: |
+          gh auth setup-git
+          git clone --single-branch --branch main --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" checkout
+          cd checkout
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          from concurrent.futures import ThreadPoolExecutor
+          from urllib.request import urlopen
+
+          plan = json.loads('''{"url":"https://nomad-hatch-36.beacon.host","files":[{"path":"export.html","size":250082,"contentType":"text/html","hash":"sha256:95ccd39c30053e80d3d0458a530907ea5ed892c532c97c8daf2d7cfc51568d42"},{"path":"assets/export-tutorials/leidian-adb-hd.mp4","size":9800169,"contentType":"video/mp4","hash":"sha256:87bacf1824b304cce0b1e28d268ca68ac51c8e0b69321a703b2801e24c9fcaf1"},{"path":"assets/export-tutorials/leidian-adb-smooth.mp4","size":4585417,"contentType":"video/mp4","hash":"sha256:83e3e41db22bb72371c68123ee059a01c7de48fae96fee994c5d6464001c05fd"}]}''')
+          def download(row):
+              target = Path(row["path"])
+              target.parent.mkdir(parents=True, exist_ok=True)
+              with urlopen(plan["url"] + "/" + row["path"], timeout=90) as r:
+                  data = r.read(row["size"] + 1)
+              if row["size"] != len(data) or row["hash"] != "sha256:" + hashlib.sha256(data).hexdigest():
+                  raise RuntimeError(f"Incorrect transfer for {target}")
+              target.write_bytes(data)
+              print(target)
+          with ThreadPoolExecutor(max_workers=3) as pool:
+              list(pool.map(download, plan["files"]))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- export.html assets/export-tutorials
+          git commit -m 'Stage the separate ADB tutorial'
+          git push origin HEAD:refs/heads/codex-adb-tutorial-ready
