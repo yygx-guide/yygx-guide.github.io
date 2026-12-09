@@ -1019,25 +1019,80 @@ html[data-theme="care"] .tutorial-faq-checklist li strong{color:#c4d9cf}
 
 .export-home, .export-help a {color:var(--pine);text-underline-offset:3px}
 .export-home {display:inline-block;margin-bottom:14px;font-size:13px}
-.export-tool-downloads {display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.export-tool-download {display:inline-flex;text-decoration:none;max-width:100%;white-space:normal}
+.export-tool-downloads {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  max-width:26rem;
+  margin-top:10px;
+}
+.export-tool-download {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:7px;
+  min-height:44px;
+  padding:8px 11px;
+  border:1px solid rgba(49,89,77,.23);
+  border-radius:8px;
+  background:#eef0e8;
+  color:#2b5145;
+  font-size:clamp(.84rem,1.8vw,.95rem);
+  font-weight:700;
+  line-height:1.4;
+  text-decoration:none;
+}
+.export-tool-download:hover {background:#e4ebe1;border-color:#6e8b7d}
+.export-tool-download-mark {
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:rgba(49,89,77,.10);
+  font-size:14px;
+}
+.export-domestic-row {
+  max-width:26rem;
+  margin-top:11px;
+  padding-top:6px;
+  border-top:1px solid rgba(154,120,56,.21);
+}
 .export-domestic-download {
   display:inline-flex;
+  flex-wrap:wrap;
   align-items:center;
-  width:fit-content;
-  max-width:100%;
-  margin-top:10px;
-  padding:7px 12px;
-  border:1px solid var(--pine);
-  border-radius:6px;
-  background:rgba(41,81,69,.08);
-  color:var(--pine);
-  font-size:1rem;
+  gap:5px;
+  min-height:36px;
+  padding:3px 1px;
+  color:#745626;
+  font-size:.96rem;
   font-weight:700;
-  text-underline-offset:3px;
+  line-height:1.45;
+  text-decoration:none;
 }
-.export-domestic-download:hover {background:rgba(41,81,69,.15)}
-html[data-theme="care"] .export-domestic-download {background:rgba(170,203,189,.1);border-color:#9ebdad;color:#c9e1d5}
+.export-domestic-download:hover {text-decoration:underline;text-underline-offset:3px}
+.export-domestic-source {font-size:.84em;font-weight:500}
+.export-domestic-mark {font-size:.86em}
+.export-tool-download:focus-visible,.export-domestic-download:focus-visible {
+  outline:2px solid var(--pine);
+  outline-offset:2px;
+}
+html[data-theme="care"] .export-tool-download {
+  border-color:#60786e;
+  background:#2b3731;
+  color:#d3e5d6;
+}
+html[data-theme="care"] .export-tool-download:hover {background:#36473d}
+html[data-theme="care"] .export-tool-download-mark {background:rgba(204,228,216,.12)}
+html[data-theme="care"] .export-domestic-row {border-color:rgba(223,195,140,.23)}
+html[data-theme="care"] .export-domestic-download {color:#e1c798}
+@media(max-width:430px){
+  .export-tool-downloads {gap:7px}
+  .export-tool-download {gap:5px;padding-inline:8px}
+  .export-tool-download-mark {width:19px;height:19px;font-size:13px}
+}
 .export-compatibility {margin:0 0 20px;padding:13px 16px;border:1px solid #d9b879;border-left:4px solid #b48634;border-radius:9px;background:#fbf2e2;color:#483714;font-size:14px;line-height:1.65}
 .export-compatibility a {color:inherit;text-decoration:underline;text-underline-offset:3px}
 html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#a98a57;color:#f0dfb7}
@@ -1736,10 +1791,12 @@ html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#
             ${step.text ? `<p>${escapeHTML(step.text)}</p>` : ""}
             ${step.download ? `
               <div class="export-tool-downloads">
-                <a class="method-pill export-tool-download" href="https://yygx-guide.github.io/downloads/YanyuCloudSave-Guide.exe" download="YanyuCloudSave-Guide.exe">下载 Windows 版</a>
-                <a class="method-pill export-tool-download" href="https://github.com/yygx-guide/yygx-guide.github.io/releases/download/cloud-save-android-guide-1/YanyuCloudSave-Android.apk" download="YanyuCloudSave-Android.apk">下载安卓版</a>
+                <a class="export-tool-download" href="https://yygx-guide.github.io/downloads/YanyuCloudSave-Guide.exe" download="YanyuCloudSave-Guide.exe"><span>Windows 电脑下载</span><span class="export-tool-download-mark" aria-hidden="true">↓</span></a>
+                <a class="export-tool-download" href="https://github.com/yygx-guide/yygx-guide.github.io/releases/download/cloud-save-android-guide-1/YanyuCloudSave-Android.apk" download="YanyuCloudSave-Android.apk"><span>安卓手机下载</span><span class="export-tool-download-mark" aria-hidden="true">↓</span></a>
               </div>
-              <a class="export-domestic-download" href="https://scnxd815i94m.feishu.cn/wiki/B50iwIYrtik7o9kto3fctMm4nYd?from=from_copylink" target="_blank" rel="noopener noreferrer">国内下载路线（飞书文档）</a>` : ""}
+              <div class="export-domestic-row">
+                <a class="export-domestic-download" href="https://scnxd815i94m.feishu.cn/wiki/B50iwIYrtik7o9kto3fctMm4nYd?from=from_copylink" target="_blank" rel="noopener noreferrer"><span>国内下载路线</span><span class="export-domestic-source">（飞书文档）</span><span class="export-domestic-mark" aria-hidden="true">↗</span></a>
+              </div>` : ""}
           </div>
         </li>`).join("");
 
