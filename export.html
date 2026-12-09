@@ -1019,6 +1019,7 @@ html[data-theme="care"] .tutorial-faq-checklist li strong{color:#c4d9cf}
 
 .export-home, .export-help a {color:var(--pine);text-underline-offset:3px}
 .export-home {display:inline-block;margin-bottom:14px;font-size:13px}
+.export-tool-download {display:inline-flex;margin-top:8px;text-decoration:none;max-width:100%;white-space:normal}
 .export-compatibility {margin:0 0 20px;padding:13px 16px;border:1px solid #d9b879;border-left:4px solid #b48634;border-radius:9px;background:#fbf2e2;color:#483714;font-size:14px;line-height:1.65}
 .export-compatibility a {color:inherit;text-decoration:underline;text-underline-offset:3px}
 html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#a98a57;color:#f0dfb7}
@@ -1103,21 +1104,21 @@ html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#
         <span class="label-text">您的设备</span>
       </div>
       <div class="options" id="deviceOptions">
-        <button class="option device-option active" type="button" data-device="android" aria-pressed="true">
+        <button class="option device-option blocked" type="button" data-device="android" aria-pressed="false" disabled>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 5h4M11 18.5h2"/></svg>
           安卓手机<span class="check">✓</span>
         </button>
-        <button class="option device-option" type="button" data-device="iphone" aria-pressed="false">
+        <button class="option device-option" type="button" data-device="iphone" aria-pressed="false" disabled>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 5h4M11 18.5h2"/></svg>
           iPhone / iPad<span class="check">✓</span>
         </button>
-        <button class="option device-option" type="button" data-device="windows" aria-pressed="false">
+        <button class="option device-option active" type="button" data-device="windows" aria-pressed="true">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 4.3 10.7 3v8H2V4.3Zm10.2-1.5L22 1.3V11h-9.8V2.8ZM2 12.5h8.7v8L2 19.2v-6.7Zm10.2 0H22v9.7l-9.8-1.5v-8.2Z"/></svg>
           Windows 电脑<span class="check">✓</span>
         </button>
-        <div class="harmony-device-selector" aria-label="鸿蒙手机系统版本选择">
+        <div class="harmony-device-selector is-locked" aria-label="鸿蒙手机系统版本选择">
           <button class="option device-option harmony-device-trigger" type="button"
-            data-device-trigger="harmony" aria-expanded="false" aria-controls="harmonyDeviceSub">
+            data-device-trigger="harmony" aria-expanded="false" aria-controls="harmonyDeviceSub" disabled>
             <svg class="huawei-mark" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><path d="M3.67 6.14S1.82 7.91 1.72 9.78v.35c.08 1.51 1.22 2.4 1.22 2.4 1.83 1.79 6.26 4.04 7.3 4.55 0 0 .06.03.1-.01l.02-.04v-.04 C7.52 10.8 3.67 6.14 3.67 6.14zM9.65 18.6c-.02-.08-.1-.08-.1-.08l-7.38.26c.8 1.43 2.15 2.53 3.56 2.2.96-.25 3.16-1.78 3.88-2.3.06-.05.04-.09.04-.09zM9.73 17.82C6.49 15.63.21 12.28.21 12.28c-.15.46-.2.9-.21 1.3v.07c0 1.07.4 1.82.4 1.82.8 1.69 2.34 2.2 2.34 2.2.7.3 1.4.31 1.4.31.12.02 4.4 0 5.54 0 .05 0 .08-.05.08-.05v-.06c0-.03-.03-.05-.03-.05zM9.06 3.19a3.42 3.42 0 0 0-2.57 3.15v.41c.03.6.16 1.05.16 1.05.66 2.9 3.86 7.65 4.55 8.65.05.05.1.03.1.03a.1.1 0 0 0 .06-.1c1.06-10.6-1.11-13.42-1.11-13.42-.32.02-1.19.23-1.19.23zM17.36 5.46s-.49-1.8-2.44-2.28c0 0-.57-.14-1.17-.22 0 0-2.18 2.81-1.12 13.43.01.07.06.08.06.08.07.03.1-.03.1-.03.72-1.03 3.9-5.76 4.55-8.64 0 0 .36-1.4.02-2.34zM14.44 18.53s-.07-.05-.09.05c0 0-.01.07.03.1.7.51 2.85 2 3.88 2.3 0 0 .16.05.43.06h.14c.69-.02 1.9-.37 3-2.26l-7.4-.25zM22.27 10.12c.14-2.06-1.94-3.97-1.94-3.98 0 0-3.85 4.66-6.67 10.8 0 0-.03.08.02.13l.04.01h.06c1.06-.53 5.46-2.77 7.28-4.54 0 0 1.15-.93 1.21-2.42zM23.79 12.26s-6.28 3.37-9.52 5.55c0 0-.05.04-.03.11 0 0 .03.06.07.06 1.16 0 5.56 0 5.67-.02 0 0 .57-.02 1.27-.29 0 0 1.56-.5 2.37-2.27 0 0 .73-1.45.17-3.14z"/></svg>
             鸿蒙手机<span class="check">✓</span><span class="harmony-caret" aria-hidden="true">⌄</span>
           </button>
@@ -1153,7 +1154,7 @@ html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#
     </div>
   </section>
 
-  <div class="rule-note" id="ruleNote">当前为规则预览，实际教程内容将在正式接入时补充。</div>
+  <div class="rule-note" id="ruleNote">此渠道默认使用 Windows 电脑。</div>
 
   <div class="section-head">
     <h2>对应说明与教程</h2>
@@ -1176,7 +1177,7 @@ html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#
   }
   const state = {
     channel: "android",
-    device: "android",
+    device: "windows",
     harmonyType: null,
     selectedMethod: null,
     deviceBeforeHarmony: null,
@@ -1199,6 +1200,12 @@ html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#
     file: { title:"文件解析", code:"3", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.8h8l5 5V21H6a2 2 0 0 1-2-2V4.8a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h8"/></svg>', desc:"导出存档文件后进行解析的操作说明。" }
   };
 
+  methods.iosJson = {
+    title:"文件解析（适用于iOS账密登录）",
+    code:"3.1",
+    icon:methods.file.icon
+  };
+
   const channelLabel = { android:"安卓", apple:"苹果", harmony:"鸿蒙", early:"先行服", international:"国际服" };
   const deviceLabel = {
     android:"安卓手机",
@@ -1214,17 +1221,17 @@ html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#
 
   function setDevicesForChannel(channel){
     state.deviceBeforeHarmony = null;
-    if(channel === "apple") state.device = "iphone";
-    else if(channel === "early") state.device = "windows";
-    else state.device = "android";
+    if(channel === "apple") state.device = "iphone+windows";
+    else if(channel === "international") state.device = "android";
+    else if(channel === "harmony" && state.harmonyType !== "nonpure") state.device = "";
+    else state.device = "windows";
   }
 
   function deviceBlockedByChannel(id){
-    if(state.channel === "early") return id !== "windows";
-    if(state.channel === "harmony" && state.harmonyType === "pure") return id !== "harmonyNative";
-    if((state.channel === "android" || state.channel === "harmony") && id === "iphone") return true;
-    if(state.channel === "apple" && isHarmonyDevice(id)) return true;
-    return false;
+    if(state.channel === "international") return false;
+    if(state.channel === "apple") return id !== "iphone" && id !== "windows";
+    if(state.channel === "harmony" && state.harmonyType !== "nonpure") return true;
+    return id !== "windows";
   }
 
   function methodCompatibleDevices(method){
@@ -1233,6 +1240,7 @@ html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#
 
     if(method === "vpn") return new Set(["android","harmonyLegacy"]);
     if(method === "vpnpc" || method === "adb") return new Set(["windows"]);
+    if(method === "iosJson") return new Set(["iphone","windows"]);
 
     if(method === "lan"){
       if(state.channel === "apple" || state.channel === "international"){
@@ -1268,16 +1276,7 @@ html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#
       return true;
     }
 
-    if(state.channel === "apple"){
-      if(id === "iphone" || isHarmonyDevice(id)) return false;
-      if(id !== "android" && id !== "windows") return false;
-      const ds = getDeviceSet();
-      const currentPartner = ds.find(x => x === "android" || x === "windows");
-      if(currentPartner === id) state.device = "iphone";
-      else state.device = "iphone+" + id;
-      state.deviceBeforeHarmony = null;
-      return true;
-    }
+    if(state.channel === "apple") return false;
 
     if(isHarmonyDevice(id)){
       const ds = getDeviceSet();
@@ -1339,8 +1338,13 @@ html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#
     const hasIphone = has("iphone");
     const hasNativeHarmony = has("harmonyNative");
 
-    if(state.channel === "harmony" && !state.harmonyType){
-      return { keys:[], hint:"已选择鸿蒙游戏渠道，请继续选择具体账号类型：非纯血鸿蒙或纯血鸿蒙。", pending:false };
+    if(state.channel === "harmony"){
+      if(!state.harmonyType){
+        return { keys:[], hint:"已选择鸿蒙游戏渠道，请继续选择具体账号类型：非纯血鸿蒙或纯血鸿蒙。", pending:false };
+      }
+      if(state.harmonyType === "pure"){
+        return { keys:[], hint:"纯血鸿蒙渠道暂未适配，当前没有可用的存档导出方法。", pending:false };
+      }
     }
     if(has("harmonyPending")){
       return { keys:[], hint:"已选择鸿蒙手机，请继续选择系统版本：非原生鸿蒙或原生鸿蒙。", pending:false };
@@ -1352,9 +1356,7 @@ html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#
     }
 
     if(state.channel === "apple"){
-      if(!hasIphone) return { keys:[], hint:"苹果渠道必须选择 iPhone / iPad。", pending:false };
-      if(hasAndroidLike || hasWindows) return { keys:["lan","file"], pending:false };
-      return { keys:[], hint:"苹果渠道需要 iPhone / iPad，并搭配安卓手机或 Windows 电脑。", pending:false };
+      return { keys:["iosJson"], pending:false };
     }
 
     if(state.channel === "international"){
@@ -1375,22 +1377,8 @@ html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#
       return { keys:[], hint:"请选择设备。", pending:false };
     }
 
-    if(state.channel === "harmony"){
-      if(state.harmonyType === "pure"){
-        if(hasNativeHarmony) return { keys:["file"], pending:false };
-        if(hasAndroidLike || hasWindows) return { keys:["lan","file"], pending:false };
-        return { keys:[], hint:"请选择鸿蒙手机、安卓手机或 Windows 电脑。", pending:false };
-      }
-      if(hasNativeHarmony) return { keys:["file"], pending:false };
-      if(hasWindows) return { keys:["vpnpc","adb"], pending:false };
-      if(hasAndroidLike) return { keys:["vpn"], pending:false };
-      return { keys:[], hint:"请选择设备。", pending:false };
-    }
-
-    if(hasNativeHarmony) return { keys:["file"], pending:false };
-    if(hasWindows) return { keys:["vpnpc","adb"], pending:false };
-    if(hasAndroidLike) return { keys:["vpn"], pending:false };
-    return { keys:[], hint:"请选择设备。", pending:false };
+    if(state.channel === "android") return { keys:["adb"], pending:false };
+    return { keys:["vpnpc","adb"], pending:false };
   }
 
   function renderChannels(){
@@ -1673,6 +1661,16 @@ html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#
           {title:"导出 HAR 文件", text:"将本次抓取到的所有文件整理并打包为 HAR 文件。"},
           {title:"使用烟雨助手解析", text:"打开烟雨助手，选择「文件解析」，导入刚刚导出的 HAR 文件并进行解析。"}
         ]
+      },
+      iosJson: {
+        number:methods.iosJson.code, title:methods.iosJson.title, kicker:"CAPTURE GUIDE / JSON",
+        desc:"适用于可用游戏账号和密码登录的 iOS 账号。先在 Windows 电脑上取得 JSON 云存档，再在观星中导入。",
+        steps:[
+          {title:"下载导出存档工具", text:"在 Windows 电脑上下载导出存档工具。", download:true},
+          {title:"获取并下载 JSON 存档", text:"运行下载的工具，输入 iOS 游戏账号和密码，点击「获取云存档」，下载得到的 .json 文件。"},
+          {title:"在观星中打开转换入口", text:"打开观星，依次选择「导出」→「文件解析」→「转换明文存档（.json）」。"},
+          {title:"选择刚下载的存档", text:"找到并选择刚刚下载的 .json 存档，完成转换后即可使用。"}
+        ]
       }
     };
 
@@ -1696,7 +1694,7 @@ html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#
       harmonyNative:"原生鸿蒙手机"
     }[id] || deviceLabel[id] || id);
 
-    const showLanVideo = state.channel !== "early" && (hasDevice("android") || hasDevice("windows"));
+    const showLanVideo = (state.channel === "international" || state.channel === "harmony") && (hasDevice("android") || hasDevice("windows"));
     tutorialKeys.forEach(key => {
       const item = methods[key];
       const guide = guideData[key];
@@ -1718,6 +1716,7 @@ html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#
             ${step.critical ? '<span class="step-flag">重点注意</span>' : ""}
             <strong>${escapeHTML(step.title)}</strong>
             <p>${escapeHTML(step.text)}</p>
+            ${step.download ? '<a class="method-pill export-tool-download" href="https://yygx-guide.github.io/downloads/YanyuCloudSave-Guide.exe" download="YanyuCloudSave-Guide.exe">下载导出存档工具（Windows）</a>' : ""}
           </div>
         </li>`).join("");
 
@@ -1867,8 +1866,12 @@ html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#
     renderTutorials(result);
 
     const note = $("#ruleNote");
-    if(state.channel === "harmony" && !state.harmonyType){
+    if(state.channel === "harmony" && state.harmonyType !== "nonpure"){
       note.textContent = result.hint;
+    }else if(state.channel === "apple"){
+      note.textContent = "苹果渠道使用 iPhone / iPad 账号，账密登录导出工具在 Windows 电脑上运行。";
+    }else if(state.channel === "android" || state.channel === "harmony"){
+      note.textContent = "此渠道默认使用 Windows 电脑。";
     }else if(hasDevice("harmonyPending")){
       note.textContent = result.hint;
     }else if(state.channel === "international" && hasDevice("iphone") && (hasDevice("android") || hasDevice("windows"))){
@@ -1939,11 +1942,6 @@ html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#
   const harmonyDeviceTrigger = $('[data-device-trigger="harmony"]');
   if(harmonyDeviceTrigger){
     harmonyDeviceTrigger.addEventListener("click", () => {
-      if(state.channel === "harmony" && state.harmonyType === "pure" && hasDevice("harmonyNative")){
-        showMethodNotice("纯血鸿蒙游戏账号必须选择原生鸿蒙系统（HarmonyOS 5.0 及以上），不能取消。");
-        return;
-      }
-
       // 鸿蒙手机父按钮只负责提示，不改变当前设备；请直接选择下方系统版本。
       flashHarmonyChildren($(".harmony-device-selector"));
       $("#ruleNote").textContent = "请在鸿蒙手机按钮下方选择「非原生鸿蒙」或「原生鸿蒙」，确定具体系统版本。";
@@ -1955,20 +1953,6 @@ html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#
       const id = button.dataset.device;
       if(state.channel === "early" && id !== "windows"){
         showMethodNotice("先行服只能使用 Windows 电脑进行 ADB 捕获，请选择 Windows 电脑。");
-        return;
-      }
-      if(state.channel === "apple" && id === "iphone"){
-        showMethodNotice("苹果渠道必须选择 iPhone / iPad 作为游戏设备，不能取消。");
-        return;
-      }
-      if(state.channel === "harmony" && state.harmonyType === "pure" &&
-         id !== "harmonyNative"){
-        showMethodNotice("纯血鸿蒙游戏账号必须使用原生鸿蒙系统（HarmonyOS 5.0 及以上），不能切换为其他设备。");
-        return;
-      }
-      if(state.channel === "harmony" && state.harmonyType === "pure" &&
-         id === "harmonyNative" && hasDevice("harmonyNative")){
-        showMethodNotice("纯血鸿蒙游戏账号必须选择原生鸿蒙系统（HarmonyOS 5.0 及以上），不能取消。");
         return;
       }
       if(state.selectedMethod && !deviceCompatibleWithSelectedMethod(id)){
@@ -2003,15 +1987,9 @@ html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#
         state.harmonyType = null;
         setDevicesForChannel("android");
       }else{
-        if(state.channel !== "harmony"){
-          state.channel = "harmony";
-          setDevicesForChannel("harmony");
-        }
+        state.channel = "harmony";
         state.harmonyType = nextType;
-        if(nextType === "pure"){
-          state.device = "harmonyNative";
-          state.deviceBeforeHarmony = null;
-        }
+        setDevicesForChannel("harmony");
       }
       state.selectedMethod = null;
       state.methodNotice = "";
