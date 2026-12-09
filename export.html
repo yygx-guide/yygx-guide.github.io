@@ -1019,7 +1019,25 @@ html[data-theme="care"] .tutorial-faq-checklist li strong{color:#c4d9cf}
 
 .export-home, .export-help a {color:var(--pine);text-underline-offset:3px}
 .export-home {display:inline-block;margin-bottom:14px;font-size:13px}
-.export-tool-download {display:inline-flex;margin-top:8px;text-decoration:none;max-width:100%;white-space:normal}
+.export-tool-downloads {display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.export-tool-download {display:inline-flex;text-decoration:none;max-width:100%;white-space:normal}
+.export-domestic-download {
+  display:inline-flex;
+  align-items:center;
+  width:fit-content;
+  max-width:100%;
+  margin-top:10px;
+  padding:7px 12px;
+  border:1px solid var(--pine);
+  border-radius:6px;
+  background:rgba(41,81,69,.08);
+  color:var(--pine);
+  font-size:1rem;
+  font-weight:700;
+  text-underline-offset:3px;
+}
+.export-domestic-download:hover {background:rgba(41,81,69,.15)}
+html[data-theme="care"] .export-domestic-download {background:rgba(170,203,189,.1);border-color:#9ebdad;color:#c9e1d5}
 .export-compatibility {margin:0 0 20px;padding:13px 16px;border:1px solid #d9b879;border-left:4px solid #b48634;border-radius:9px;background:#fbf2e2;color:#483714;font-size:14px;line-height:1.65}
 .export-compatibility a {color:inherit;text-decoration:underline;text-underline-offset:3px}
 html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#a98a57;color:#f0dfb7}
@@ -1664,9 +1682,9 @@ html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#
       },
       iosJson: {
         number:methods.iosJson.code, title:methods.iosJson.title, kicker:"CAPTURE GUIDE / JSON",
-        desc:"适用于可用游戏账号和密码登录的 iOS 账号。先在 Windows 电脑上取得 JSON 云存档，再在观星中导入。",
+        desc:"适用于可用游戏账号和密码登录的 iOS 账号。可用 Windows 电脑或安卓手机取得 JSON 云存档，再在观星中导入。",
         steps:[
-          {title:"下载导出存档工具", text:"在 Windows 电脑上下载导出存档工具。", download:true},
+          {title:"下载导出存档工具", download:true},
           {title:"获取并下载 JSON 存档", text:"运行下载的工具，输入 iOS 游戏账号和密码，点击「获取云存档」，下载得到的 .json 文件。"},
           {title:"在观星中打开转换入口", text:"打开观星，依次选择「导出」→「文件解析」→「转换明文存档（.json）」。"},
           {title:"选择刚下载的存档", text:"找到并选择刚刚下载的 .json 存档，完成转换后即可使用。"}
@@ -1715,8 +1733,13 @@ html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#
           <div class="vpn-step-copy">
             ${step.critical ? '<span class="step-flag">重点注意</span>' : ""}
             <strong>${escapeHTML(step.title)}</strong>
-            <p>${escapeHTML(step.text)}</p>
-            ${step.download ? '<a class="method-pill export-tool-download" href="https://yygx-guide.github.io/downloads/YanyuCloudSave-Guide.exe" download="YanyuCloudSave-Guide.exe">下载导出存档工具（Windows）</a>' : ""}
+            ${step.text ? `<p>${escapeHTML(step.text)}</p>` : ""}
+            ${step.download ? `
+              <div class="export-tool-downloads">
+                <a class="method-pill export-tool-download" href="https://yygx-guide.github.io/downloads/YanyuCloudSave-Guide.exe" download="YanyuCloudSave-Guide.exe">下载 Windows 版</a>
+                <a class="method-pill export-tool-download" href="https://github.com/yygx-guide/yygx-guide.github.io/releases/download/cloud-save-android-guide-1/YanyuCloudSave-Android.apk" download="YanyuCloudSave-Android.apk">下载安卓版</a>
+              </div>
+              <a class="export-domestic-download" href="https://scnxd815i94m.feishu.cn/wiki/B50iwIYrtik7o9kto3fctMm4nYd?from=from_copylink" target="_blank" rel="noopener noreferrer">国内下载路线（飞书文档）</a>` : ""}
           </div>
         </li>`).join("");
 
@@ -1869,7 +1892,7 @@ html[data-theme="care"] .export-compatibility {background:#362e22;border-color:#
     if(state.channel === "harmony" && state.harmonyType !== "nonpure"){
       note.textContent = result.hint;
     }else if(state.channel === "apple"){
-      note.textContent = "苹果渠道使用 iPhone / iPad 账号，账密登录导出工具在 Windows 电脑上运行。";
+      note.textContent = "苹果渠道使用 iOS 游戏账号，账密登录导出工具支持 Windows 电脑和安卓手机。";
     }else if(state.channel === "android" || state.channel === "harmony"){
       note.textContent = "此渠道默认使用 Windows 电脑。";
     }else if(hasDevice("harmonyPending")){
