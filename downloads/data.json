@@ -1,23 +1,36 @@
 {
   "schema": 1,
   "status": "ok",
-  "checkedAt": "2026-12-08T20:28:32+00:00",
+  "checkedAt": "2026-12-09T05:47:15+00:00",
   "platforms": {
     "android": {
       "current": {
-        "version": "0.3.40",
-        "build": 55,
-        "name": "yyhelper-0.3.40-55-android.apk",
-        "bytes": 13859879,
-        "sha256": "b535af17df9f49a93a3f0422ae962d7d5e9b54652af29036abdeff43b37822a9",
-        "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-android-b55-b535af17df9f49a9/yyhelper-0.3.40-55-android.apk",
-        "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-android-b55-b535af17df9f49a9",
-        "sourceUrl": "https://download.yanyuhelper.com/releases/android/55/download.html",
-        "date": "2026/12/03",
-        "notes": "- 日志完善\n",
-        "mirroredAt": "2026-12-03T16:35:41+00:00"
+        "version": "0.3.41",
+        "build": 56,
+        "name": "yyhelper-0.3.41-56-android.apk",
+        "bytes": 13820739,
+        "sha256": "a96afcf0ed635b61c830c757beade05926c2ab5478c5a0e152eddbd5b22a42aa",
+        "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-android-b56-a96afcf0ed635b61/yyhelper-0.3.41-56-android.apk",
+        "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-android-b56-a96afcf0ed635b61",
+        "sourceUrl": "https://download.yanyuhelper.com/releases/android/56/download.html",
+        "date": "2026/12/09",
+        "notes": "- 导出页面调整，仅保留电脑版 ADB 与文件解析\n- 文件解析新增转换明文存档（.json）\n- 修正淬炼勾选超出上限时的结果显示\n",
+        "mirroredAt": "2026-12-09T05:47:21+00:00"
       },
       "history": [
+        {
+          "version": "0.3.40",
+          "build": 55,
+          "name": "yyhelper-0.3.40-55-android.apk",
+          "bytes": 13859879,
+          "sha256": "b535af17df9f49a93a3f0422ae962d7d5e9b54652af29036abdeff43b37822a9",
+          "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-android-b55-b535af17df9f49a9/yyhelper-0.3.40-55-android.apk",
+          "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-android-b55-b535af17df9f49a9",
+          "sourceUrl": "https://download.yanyuhelper.com/releases/android/55/download.html",
+          "date": "2026/12/03",
+          "notes": "- 日志完善\n",
+          "mirroredAt": "2026-12-03T16:35:41+00:00"
+        },
         {
           "version": "0.3.38",
           "build": 53,
@@ -206,19 +219,32 @@
     },
     "windows": {
       "current": {
-        "version": "0.3.40",
-        "build": 55,
-        "name": "yyhelper-0.3.40-55-windows.exe",
-        "bytes": 16767503,
-        "sha256": "22048344138e00fec57a81ca6958b814917b15e4e5b9060ae4ea335d6af68df0",
-        "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-windows-b55-22048344138e00fe/yyhelper-0.3.40-55-windows.exe",
-        "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-windows-b55-22048344138e00fe",
-        "sourceUrl": "https://download.yanyuhelper.com/releases/windows/55/download.html",
-        "date": "2026/12/03",
-        "notes": "- 日志完善\n",
-        "mirroredAt": "2026-12-03T16:35:50+00:00"
+        "version": "0.3.41",
+        "build": 56,
+        "name": "yyhelper-0.3.41-56-windows.exe",
+        "bytes": 16751978,
+        "sha256": "82c0e04e1ced53ff0f997d7851970ec4a0b62c24c6cf628fa8075333f8197a40",
+        "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-windows-b56-82c0e04e1ced53ff/yyhelper-0.3.41-56-windows.exe",
+        "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-windows-b56-82c0e04e1ced53ff",
+        "sourceUrl": "https://download.yanyuhelper.com/releases/windows/56/download.html",
+        "date": "2026/12/09",
+        "notes": "- 导出页面调整，仅保留电脑版 ADB 与文件解析\n- 文件解析新增转换明文存档（.json）\n- 修正淬炼勾选超出上限时的结果显示\n",
+        "mirroredAt": "2026-12-09T05:47:27+00:00"
       },
       "history": [
+        {
+          "version": "0.3.40",
+          "build": 55,
+          "name": "yyhelper-0.3.40-55-windows.exe",
+          "bytes": 16767503,
+          "sha256": "22048344138e00fec57a81ca6958b814917b15e4e5b9060ae4ea335d6af68df0",
+          "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-windows-b55-22048344138e00fe/yyhelper-0.3.40-55-windows.exe",
+          "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-windows-b55-22048344138e00fe",
+          "sourceUrl": "https://download.yanyuhelper.com/releases/windows/55/download.html",
+          "date": "2026/12/03",
+          "notes": "- 日志完善\n",
+          "mirroredAt": "2026-12-03T16:35:50+00:00"
+        },
         {
           "version": "0.3.38",
           "build": 53,
@@ -408,6 +434,15 @@
   },
   "error": null,
   "releases": [
+    {
+      "version": "0.3.41",
+      "build": 56,
+      "date": "2026/12/09",
+      "notesByPlatform": {
+        "android": "- 导出页面调整，仅保留电脑版 ADB 与文件解析\n- 文件解析新增转换明文存档（.json）\n- 修正淬炼勾选超出上限时的结果显示",
+        "windows": "- 导出页面调整，仅保留电脑版 ADB 与文件解析\n- 文件解析新增转换明文存档（.json）\n- 修正淬炼勾选超出上限时的结果显示"
+      }
+    },
     {
       "version": "0.3.40",
       "build": 55,
