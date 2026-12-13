@@ -346,14 +346,17 @@ html[data-theme="care"] .guide-text-version .guide-text-card li{color:#dce0d9}
 
 /* 安卓设备要求：区分新旧游戏版本，并突出新版本导出限制。 */
 .android-device-requirements{display:grid;gap:3px}
-.android-device-warning{
+.android-device-warning,
+.ios-device-warning{
   display:block;
   margin-top:4px;
   color:#a63f31;
   font-size:12.5px;
   font-weight:700;
 }
-html[data-theme="care"] .android-device-warning{color:#e6a092}
+.ios-device-warning a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+html[data-theme="care"] .android-device-warning,
+html[data-theme="care"] .ios-device-warning{color:#e6a092}
 </style>
   <link rel="stylesheet" href="shop-float.css?v=20261128-shop-float"/>\n</head>
 <body>
@@ -386,13 +389,13 @@ html[data-theme="care"] .android-device-warning{color:#e6a092}
 
     <aside class="guide-announcement" aria-label="游戏更新">
     <span class="guide-announcement-mark" aria-hidden="true">更</span>
-    <p><strong>2026.12.02 适配更新：</strong>游戏方更换加密方式后，苹果（iOS）和纯血鸿蒙渠道暂未适配，局域网导出和文件解析可能暂时无法使用。<br/><a class="guide-text-link" href="./registration.html">填写受影响登记表</a></p>
+    <p><strong>2026.12.13 适配更新：</strong>苹果（iOS）已适配，导出需使用 iOS 设备和 Windows 电脑；纯血鸿蒙仍暂未适配。<br/><a class="guide-text-link" href="./registration.html">填写受影响登记表</a></p>
   </aside>
 
     <section class="guide-section" aria-labelledby="supportTitle">
       <div class="guide-section-heading">
         <h2 id="supportTitle">支持渠道</h2>
-        <p class="guide-section-version"><time id="supportCurrentDate" datetime="2026-12-02">2026.12.02</time> <span>|</span> 当前支持情况如下</p>
+        <p class="guide-section-version"><time id="supportCurrentDate" datetime="2026-12-13">2026.12.13</time> <span>|</span> 当前支持情况如下</p>
         <p class="guide-section-intro">不同渠道的支持状态可能随版本更新变化，请以本页最新内容为准。</p>
       </div>
 
@@ -427,15 +430,11 @@ html[data-theme="care"] .android-device-warning{color:#e6a092}
               </span>
               <span>苹果</span>
             </h3>
-            <span class="support-status support-status-pending">暂未适配</span>
+            <span class="support-status">已适配</span>
           </div>
           <dl class="support-details">
-            <div><dt>设备要求</dt><dd>iOS设备 + 安卓手机<br/>或 iOS设备 + Windows电脑</dd></div>
+            <div><dt>设备要求</dt><dd>iOS 设备 + Windows 电脑<strong class="ios-device-warning">游戏新版本已不支持局域网等简便导出方式，现有流程步骤较多。请先查看<a href="./export.html">《存档导出教程》</a>，确认能按教程操作后再购买。</strong></dd></div>
           </dl>
-          <div class="support-note">
-            <strong>补充说明</strong>
-            <p>人工代导出也需要身边有非iOS设备（安卓/Windows/鸿蒙）才可以查看结果</p>
-          </div>
         </article>
 
         <article class="support-card">
