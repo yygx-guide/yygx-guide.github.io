@@ -1,0 +1,38 @@
+name: Stage iOS backup video
+on:
+  push:
+    branches: [codex-ios-backup-dec13]
+    paths: ['.github/workflows/transfer-ios-backup.yml']
+permissions:
+  contents: write
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - shell: bash
+        run: |
+          gh auth setup-git
+          git clone --single-branch --branch main --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" checkout
+          cd checkout
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          from urllib.request import urlopen
+          plan = json.loads('''{"origin":"https://caramel-lance-05.beacon.host","files":[{"path":"assets/export-tutorials/ios-backup-smooth.mp4","size":3772605,"contentType":"video/mp4","hash":"sha256:5153891d030d0e79af219ad511f396dded799db193364a7a9eb5f98285a366c9"},{"path":"assets/export-tutorials/ios-backup-hd.mp4","size":7253239,"contentType":"video/mp4","hash":"sha256:8445035ba25d84554fd8c7f804e69f68aef70684e05960cf6f83785b26ea9554"},{"path":"assets/export-tutorials/ios-backup-poster.jpg","size":13537,"contentType":"image/jpeg","hash":"sha256:59b59fda4b58bca416695a7b8e5b7842b689a25dd044675612de4ad565457178"}]}''')
+          for row in plan["files"]:
+              path = Path(row["path"])
+              with urlopen(plan["origin"] + "/" + row["path"], timeout=90) as response:
+                  data = response.read(row["size"] + 1)
+              if len(data) != row["size"] or "sha256:" + hashlib.sha256(data).hexdigest() != row["hash"]:
+                  raise ValueError(f"Checksum failed: {path}")
+              path.parent.mkdir(parents=True, exist_ok=True)
+              path.write_bytes(data)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- assets/export-tutorials
+          git commit -m 'Stage the iOS backup video'
+          git push origin HEAD:refs/heads/codex-ios-backup-media-ready
