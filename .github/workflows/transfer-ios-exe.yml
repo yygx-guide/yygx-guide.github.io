@@ -1,0 +1,61 @@
+name: Stage new Windows save tool
+on:
+  push:
+    branches: [codex-ios-backup-dec13]
+    paths: ['.github/workflows/transfer-ios-exe.yml']
+permissions:
+  contents: write
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - shell: bash
+        run: |
+          gh auth setup-git
+          git clone --single-branch --branch main --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" checkout
+          cd checkout
+          python3 - <<'PY'
+          import base64, hashlib, os, struct, zlib
+          from pathlib import Path
+          from urllib.request import urlopen
+          raw = "https://raw.githubusercontent.com/" + os.environ["GITHUB_REPOSITORY"] + "/"
+          def download(path):
+              with urlopen(raw + path, timeout=75) as response:
+                  return response.read()
+          base = download("893c64a0a77d21f59775af5999160d8f725df42e/downloads/YanyuCloudSave-Guide.exe")
+          if hashlib.sha256(base).hexdigest() != "38920ec3af5559c36a21639849c15ca1568b0af4f1ddb63a57018164d9331ca9":
+              raise ValueError("Unexpected old Windows tool")
+          patch = zlib.decompress(b"".join(
+              base64.b64decode(download(os.environ["GITHUB_SHA"] + f"/transfer-exe/{i}.txt"), validate=True)
+              for i in range(8)
+          ))
+          output = bytearray()
+          pos = 0
+          while pos < len(patch):
+              kind = patch[pos:pos+1]
+              pos += 1
+              if kind == b"L":
+                  count, = struct.unpack_from("<I", patch, pos)
+                  pos += 4
+                  output.extend(patch[pos:pos+count])
+                  pos += count
+              elif kind == b"C":
+                  start, count = struct.unpack_from("<II", patch, pos)
+                  pos += 8
+                  output.extend(base[start:start+count])
+              else:
+                  raise ValueError("Invalid patch instruction")
+          if hashlib.sha256(output).hexdigest() != "59cfda7d20ddbe89d39dc2a16a100e20bed8ba390bfafd73da534b77782ab86f":
+              raise ValueError("New Windows tool does not match the supplied file")
+          target = Path("downloads/YanyuCloudSave-Guide.exe")
+          target.parent.mkdir(exist_ok=True)
+          target.write_bytes(output)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- downloads/YanyuCloudSave-Guide.exe
+          git commit -m 'Stage verified Windows save tool'
+          git push origin HEAD:refs/heads/codex-ios-backup-exe-ready
