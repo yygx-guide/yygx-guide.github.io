@@ -1,23 +1,36 @@
 {
   "schema": 1,
   "status": "ok",
-  "checkedAt": "2026-12-12T11:08:18+00:00",
+  "checkedAt": "2026-12-13T02:56:59+00:00",
   "platforms": {
     "android": {
       "current": {
-        "version": "0.3.41",
-        "build": 56,
-        "name": "yyhelper-0.3.41-56-android.apk",
-        "bytes": 13820739,
-        "sha256": "a96afcf0ed635b61c830c757beade05926c2ab5478c5a0e152eddbd5b22a42aa",
-        "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-android-b56-a96afcf0ed635b61/yyhelper-0.3.41-56-android.apk",
-        "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-android-b56-a96afcf0ed635b61",
-        "sourceUrl": "https://download.yanyuhelper.com/releases/android/56/download.html",
-        "date": "2026/12/09",
-        "notes": "- 导出页面调整，仅保留电脑版 ADB 与文件解析\n- 文件解析新增转换明文存档（.json）\n- 修正淬炼勾选超出上限时的结果显示\n",
-        "mirroredAt": "2026-12-09T05:47:21+00:00"
+        "version": "0.3.42",
+        "build": 57,
+        "name": "yyhelper-0.3.42-57-android.apk",
+        "bytes": 13839247,
+        "sha256": "939d6f437b00bc56a330a711126b22b64b6b27d65e22a6c34a4f40819a813851",
+        "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-android-b57-939d6f437b00bc56/yyhelper-0.3.42-57-android.apk",
+        "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-android-b57-939d6f437b00bc56",
+        "sourceUrl": "https://download.yanyuhelper.com/releases/android/57/download.html",
+        "date": "2026/12/12",
+        "notes": "- 导出页面恢复 VPN 与局域网，仅支持国际服\n- 修正国际服使用电脑版 ADB 导出失败的问题\n",
+        "mirroredAt": "2026-12-13T02:57:05+00:00"
       },
       "history": [
+        {
+          "version": "0.3.41",
+          "build": 56,
+          "name": "yyhelper-0.3.41-56-android.apk",
+          "bytes": 13820739,
+          "sha256": "a96afcf0ed635b61c830c757beade05926c2ab5478c5a0e152eddbd5b22a42aa",
+          "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-android-b56-a96afcf0ed635b61/yyhelper-0.3.41-56-android.apk",
+          "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-android-b56-a96afcf0ed635b61",
+          "sourceUrl": "https://download.yanyuhelper.com/releases/android/56/download.html",
+          "date": "2026/12/09",
+          "notes": "- 导出页面调整，仅保留电脑版 ADB 与文件解析\n- 文件解析新增转换明文存档（.json）\n- 修正淬炼勾选超出上限时的结果显示\n",
+          "mirroredAt": "2026-12-09T05:47:21+00:00"
+        },
         {
           "version": "0.3.40",
           "build": 55,
@@ -219,19 +232,32 @@
     },
     "windows": {
       "current": {
-        "version": "0.3.41",
-        "build": 56,
-        "name": "yyhelper-0.3.41-56-windows.exe",
-        "bytes": 16751978,
-        "sha256": "82c0e04e1ced53ff0f997d7851970ec4a0b62c24c6cf628fa8075333f8197a40",
-        "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-windows-b56-82c0e04e1ced53ff/yyhelper-0.3.41-56-windows.exe",
-        "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-windows-b56-82c0e04e1ced53ff",
-        "sourceUrl": "https://download.yanyuhelper.com/releases/windows/56/download.html",
-        "date": "2026/12/09",
-        "notes": "- 导出页面调整，仅保留电脑版 ADB 与文件解析\n- 文件解析新增转换明文存档（.json）\n- 修正淬炼勾选超出上限时的结果显示\n",
-        "mirroredAt": "2026-12-09T05:47:27+00:00"
+        "version": "0.3.42",
+        "build": 57,
+        "name": "yyhelper-0.3.42-57-windows.exe",
+        "bytes": 16764909,
+        "sha256": "22b43b9ef7d4d58dba0c714419ed4234442c7639e0a8fe0aa90708d85c8e7da8",
+        "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-windows-b57-22b43b9ef7d4d58d/yyhelper-0.3.42-57-windows.exe",
+        "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-windows-b57-22b43b9ef7d4d58d",
+        "sourceUrl": "https://download.yanyuhelper.com/releases/windows/57/download.html",
+        "date": "2026/12/12",
+        "notes": "- 导出页面恢复 VPN 与局域网，仅支持国际服\n- 修正国际服使用电脑版 ADB 导出失败的问题\n",
+        "mirroredAt": "2026-12-13T02:57:10+00:00"
       },
       "history": [
+        {
+          "version": "0.3.41",
+          "build": 56,
+          "name": "yyhelper-0.3.41-56-windows.exe",
+          "bytes": 16751978,
+          "sha256": "82c0e04e1ced53ff0f997d7851970ec4a0b62c24c6cf628fa8075333f8197a40",
+          "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-windows-b56-82c0e04e1ced53ff/yyhelper-0.3.41-56-windows.exe",
+          "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-windows-b56-82c0e04e1ced53ff",
+          "sourceUrl": "https://download.yanyuhelper.com/releases/windows/56/download.html",
+          "date": "2026/12/09",
+          "notes": "- 导出页面调整，仅保留电脑版 ADB 与文件解析\n- 文件解析新增转换明文存档（.json）\n- 修正淬炼勾选超出上限时的结果显示\n",
+          "mirroredAt": "2026-12-09T05:47:27+00:00"
+        },
         {
           "version": "0.3.40",
           "build": 55,
@@ -434,6 +460,15 @@
   },
   "error": null,
   "releases": [
+    {
+      "version": "0.3.42",
+      "build": 57,
+      "date": "2026/12/12",
+      "notesByPlatform": {
+        "android": "- 导出页面恢复 VPN 与局域网，仅支持国际服\n- 修正国际服使用电脑版 ADB 导出失败的问题",
+        "windows": "- 导出页面恢复 VPN 与局域网，仅支持国际服\n- 修正国际服使用电脑版 ADB 导出失败的问题"
+      }
+    },
     {
       "version": "0.3.41",
       "build": 56,
