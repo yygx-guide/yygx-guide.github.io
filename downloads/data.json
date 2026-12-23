@@ -1,23 +1,36 @@
 {
   "schema": 1,
   "status": "ok",
-  "checkedAt": "2026-12-22T21:58:34+00:00",
+  "checkedAt": "2026-12-23T02:22:20+00:00",
   "platforms": {
     "android": {
       "current": {
-        "version": "0.3.43",
-        "build": 58,
-        "name": "yyhelper-0.3.43-58-android.apk",
-        "bytes": 13851427,
-        "sha256": "d86be96507db9e93d2489606017953cd2dd70411275f5d3eb95d515aa670b21b",
-        "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-android-b58-d86be96507db9e93/yyhelper-0.3.43-58-android.apk",
-        "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-android-b58-d86be96507db9e93",
-        "sourceUrl": "https://download.yanyuhelper.com/releases/android/58/download.html",
-        "date": "2026/12/17",
-        "notes": "- 自动洗脉：部分角色能找到更省丹的方案，推演速度提升。\n- 自动洗脉：非大侠导出的存档也能使用，仅显示丹数。\n- ADB 与 VPN：可重新扫描模拟器。\n",
-        "mirroredAt": "2026-12-17T09:52:29+00:00"
+        "version": "0.3.44",
+        "build": 59,
+        "name": "yyhelper-0.3.44-59-android.apk",
+        "bytes": 13857907,
+        "sha256": "cef4a6556e4c56ba863b8b060f6bf8545fcca3dc522195ff139759c19aba45ea",
+        "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-android-b59-cef4a6556e4c56ba/yyhelper-0.3.44-59-android.apk",
+        "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-android-b59-cef4a6556e4c56ba",
+        "sourceUrl": "https://download.yanyuhelper.com/releases/android/59/download.html",
+        "date": "2026/12/23",
+        "notes": "- 修复国际服电脑版 VPN 与 ADB 部分情况导出失败的问题\n- 电脑版识别模拟器更稳定，找不到时会提示原因\n- 修复洗脉预测的部分问题\n- 自动洗脉推演更快，占用内存更少",
+        "mirroredAt": "2026-12-23T02:22:26+00:00"
       },
       "history": [
+        {
+          "version": "0.3.43",
+          "build": 58,
+          "name": "yyhelper-0.3.43-58-android.apk",
+          "bytes": 13851427,
+          "sha256": "d86be96507db9e93d2489606017953cd2dd70411275f5d3eb95d515aa670b21b",
+          "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-android-b58-d86be96507db9e93/yyhelper-0.3.43-58-android.apk",
+          "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-android-b58-d86be96507db9e93",
+          "sourceUrl": "https://download.yanyuhelper.com/releases/android/58/download.html",
+          "date": "2026/12/17",
+          "notes": "- 自动洗脉：部分角色能找到更省丹的方案，推演速度提升。\n- 自动洗脉：非大侠导出的存档也能使用，仅显示丹数。\n- ADB 与 VPN：可重新扫描模拟器。\n",
+          "mirroredAt": "2026-12-17T09:52:29+00:00"
+        },
         {
           "version": "0.3.42",
           "build": 57,
@@ -245,19 +258,32 @@
     },
     "windows": {
       "current": {
-        "version": "0.3.43",
-        "build": 58,
-        "name": "yyhelper-0.3.43-58-windows.exe",
-        "bytes": 16780096,
-        "sha256": "01b696cccf7b1084350e625b56e195d96554beaec4ad7ad97217b0f9370b8a89",
-        "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-windows-b58-01b696cccf7b1084/yyhelper-0.3.43-58-windows.exe",
-        "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-windows-b58-01b696cccf7b1084",
-        "sourceUrl": "https://download.yanyuhelper.com/releases/windows/58/download.html",
-        "date": "2026/12/17",
-        "notes": "- 自动洗脉：部分角色能找到更省丹的方案，推演速度提升。\n- 自动洗脉：非大侠导出的存档也能使用，仅显示丹数。\n- ADB 与 VPN：可重新扫描模拟器。\n",
-        "mirroredAt": "2026-12-17T09:52:36+00:00"
+        "version": "0.3.44",
+        "build": 59,
+        "name": "yyhelper-0.3.44-59-windows.exe",
+        "bytes": 16796643,
+        "sha256": "6c851c3ec9e6f63edfec545084289ba500978cea009d48f1c1f93d28f6e06378",
+        "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-windows-b59-6c851c3ec9e6f63e/yyhelper-0.3.44-59-windows.exe",
+        "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-windows-b59-6c851c3ec9e6f63e",
+        "sourceUrl": "https://download.yanyuhelper.com/releases/windows/59/download.html",
+        "date": "2026/12/23",
+        "notes": "- 修复国际服电脑版 VPN 与 ADB 部分情况导出失败的问题\n- 电脑版识别模拟器更稳定，找不到时会提示原因\n- 修复洗脉预测的部分问题\n- 自动洗脉推演更快，占用内存更少",
+        "mirroredAt": "2026-12-23T02:22:31+00:00"
       },
       "history": [
+        {
+          "version": "0.3.43",
+          "build": 58,
+          "name": "yyhelper-0.3.43-58-windows.exe",
+          "bytes": 16780096,
+          "sha256": "01b696cccf7b1084350e625b56e195d96554beaec4ad7ad97217b0f9370b8a89",
+          "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-windows-b58-01b696cccf7b1084/yyhelper-0.3.43-58-windows.exe",
+          "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-windows-b58-01b696cccf7b1084",
+          "sourceUrl": "https://download.yanyuhelper.com/releases/windows/58/download.html",
+          "date": "2026/12/17",
+          "notes": "- 自动洗脉：部分角色能找到更省丹的方案，推演速度提升。\n- 自动洗脉：非大侠导出的存档也能使用，仅显示丹数。\n- ADB 与 VPN：可重新扫描模拟器。\n",
+          "mirroredAt": "2026-12-17T09:52:36+00:00"
+        },
         {
           "version": "0.3.42",
           "build": 57,
@@ -486,6 +512,15 @@
   },
   "error": null,
   "releases": [
+    {
+      "version": "0.3.44",
+      "build": 59,
+      "date": "2026/12/23",
+      "notesByPlatform": {
+        "android": "- 修复国际服电脑版 VPN 与 ADB 部分情况导出失败的问题\n- 电脑版识别模拟器更稳定，找不到时会提示原因\n- 修复洗脉预测的部分问题\n- 自动洗脉推演更快，占用内存更少",
+        "windows": "- 修复国际服电脑版 VPN 与 ADB 部分情况导出失败的问题\n- 电脑版识别模拟器更稳定，找不到时会提示原因\n- 修复洗脉预测的部分问题\n- 自动洗脉推演更快，占用内存更少"
+      }
+    },
     {
       "version": "0.3.43",
       "build": 58,
