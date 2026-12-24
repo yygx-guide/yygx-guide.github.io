@@ -1,23 +1,36 @@
 {
   "schema": 1,
   "status": "ok",
-  "checkedAt": "2026-12-23T22:57:23+00:00",
+  "checkedAt": "2026-12-24T03:16:09+00:00",
   "platforms": {
     "android": {
       "current": {
-        "version": "0.3.44",
-        "build": 59,
-        "name": "yyhelper-0.3.44-59-android.apk",
-        "bytes": 13857907,
-        "sha256": "cef4a6556e4c56ba863b8b060f6bf8545fcca3dc522195ff139759c19aba45ea",
-        "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-android-b59-cef4a6556e4c56ba/yyhelper-0.3.44-59-android.apk",
-        "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-android-b59-cef4a6556e4c56ba",
-        "sourceUrl": "https://download.yanyuhelper.com/releases/android/59/download.html",
-        "date": "2026/12/23",
-        "notes": "- 修复国际服电脑版 VPN 与 ADB 部分情况导出失败的问题\n- 电脑版识别模拟器更稳定，找不到时会提示原因\n- 修复洗脉预测的部分问题\n- 自动洗脉推演更快，占用内存更少",
-        "mirroredAt": "2026-12-23T02:22:26+00:00"
+        "version": "0.3.45",
+        "build": 60,
+        "name": "yyhelper-0.3.45-60-android.apk",
+        "bytes": 13889519,
+        "sha256": "e43c5d4758ab672379872d21d374408c0b6673fde59e1cccf22ccfce0aa02fc0",
+        "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-android-b60-e43c5d4758ab6723/yyhelper-0.3.45-60-android.apk",
+        "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-android-b60-e43c5d4758ab6723",
+        "sourceUrl": "https://download.yanyuhelper.com/releases/android/60/download.html",
+        "date": "2026/12/24",
+        "notes": "- 衣橱新增服饰收藏，最新服装排在最前并标示“新”\n- 修正角色详情部分属性与游戏不一致的问题",
+        "mirroredAt": "2026-12-24T03:16:16+00:00"
       },
       "history": [
+        {
+          "version": "0.3.44",
+          "build": 59,
+          "name": "yyhelper-0.3.44-59-android.apk",
+          "bytes": 13857907,
+          "sha256": "cef4a6556e4c56ba863b8b060f6bf8545fcca3dc522195ff139759c19aba45ea",
+          "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-android-b59-cef4a6556e4c56ba/yyhelper-0.3.44-59-android.apk",
+          "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-android-b59-cef4a6556e4c56ba",
+          "sourceUrl": "https://download.yanyuhelper.com/releases/android/59/download.html",
+          "date": "2026/12/23",
+          "notes": "- 修复国际服电脑版 VPN 与 ADB 部分情况导出失败的问题\n- 电脑版识别模拟器更稳定，找不到时会提示原因\n- 修复洗脉预测的部分问题\n- 自动洗脉推演更快，占用内存更少",
+          "mirroredAt": "2026-12-23T02:22:26+00:00"
+        },
         {
           "version": "0.3.43",
           "build": 58,
@@ -258,19 +271,32 @@
     },
     "windows": {
       "current": {
-        "version": "0.3.44",
-        "build": 59,
-        "name": "yyhelper-0.3.44-59-windows.exe",
-        "bytes": 16796643,
-        "sha256": "6c851c3ec9e6f63edfec545084289ba500978cea009d48f1c1f93d28f6e06378",
-        "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-windows-b59-6c851c3ec9e6f63e/yyhelper-0.3.44-59-windows.exe",
-        "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-windows-b59-6c851c3ec9e6f63e",
-        "sourceUrl": "https://download.yanyuhelper.com/releases/windows/59/download.html",
-        "date": "2026/12/23",
-        "notes": "- 修复国际服电脑版 VPN 与 ADB 部分情况导出失败的问题\n- 电脑版识别模拟器更稳定，找不到时会提示原因\n- 修复洗脉预测的部分问题\n- 自动洗脉推演更快，占用内存更少",
-        "mirroredAt": "2026-12-23T02:22:31+00:00"
+        "version": "0.3.45",
+        "build": 60,
+        "name": "yyhelper-0.3.45-60-windows.exe",
+        "bytes": 16824808,
+        "sha256": "f4fd8f26dd7fdd3d8f33746ab19cc8b132f02605a068214c4b8746d7c22a2729",
+        "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-windows-b60-f4fd8f26dd7fdd3d/yyhelper-0.3.45-60-windows.exe",
+        "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-windows-b60-f4fd8f26dd7fdd3d",
+        "sourceUrl": "https://download.yanyuhelper.com/releases/windows/60/download.html",
+        "date": "2026/12/24",
+        "notes": "- 衣橱新增服饰收藏，最新服装排在最前并标示“新”\n- 修正角色详情部分属性与游戏不一致的问题",
+        "mirroredAt": "2026-12-24T03:16:22+00:00"
       },
       "history": [
+        {
+          "version": "0.3.44",
+          "build": 59,
+          "name": "yyhelper-0.3.44-59-windows.exe",
+          "bytes": 16796643,
+          "sha256": "6c851c3ec9e6f63edfec545084289ba500978cea009d48f1c1f93d28f6e06378",
+          "downloadUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/download/yyhelper-windows-b59-6c851c3ec9e6f63e/yyhelper-0.3.44-59-windows.exe",
+          "releaseUrl": "https://github.com/yygx-guide/yygx-guide.github.io/releases/tag/yyhelper-windows-b59-6c851c3ec9e6f63e",
+          "sourceUrl": "https://download.yanyuhelper.com/releases/windows/59/download.html",
+          "date": "2026/12/23",
+          "notes": "- 修复国际服电脑版 VPN 与 ADB 部分情况导出失败的问题\n- 电脑版识别模拟器更稳定，找不到时会提示原因\n- 修复洗脉预测的部分问题\n- 自动洗脉推演更快，占用内存更少",
+          "mirroredAt": "2026-12-23T02:22:31+00:00"
+        },
         {
           "version": "0.3.43",
           "build": 58,
@@ -512,6 +538,15 @@
   },
   "error": null,
   "releases": [
+    {
+      "version": "0.3.45",
+      "build": 60,
+      "date": "2026/12/24",
+      "notesByPlatform": {
+        "android": "- 衣橱新增服饰收藏，最新服装排在最前并标示“新”\n- 修正角色详情部分属性与游戏不一致的问题",
+        "windows": "- 衣橱新增服饰收藏，最新服装排在最前并标示“新”\n- 修正角色详情部分属性与游戏不一致的问题"
+      }
+    },
     {
       "version": "0.3.44",
       "build": 59,
